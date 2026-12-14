@@ -3524,3 +3524,460 @@
 {"script": "YOR_008", "idx": 552, "cn": "「偶尔和学长做些那种事情、\\n　压力也都排解掉了」%K%P", "from": ["pin_senpai"], "kind": "dlg"}
 {"script": "YOR_008", "idx": 573, "cn": "「来吧、学长」%K%P", "from": ["pin_senpai"], "kind": "dlg"}
 {"script": "YOR_008", "idx": 576, "cn": "小鸟、扬羽和佳奈子、放下包裹之后也立即走向滑翔机。%K%P", "from": ["pin_zsweep"], "kind": "dlg"}
+{"script": "AGE_001", "idx": 118, "cn": "「那么，接下来！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_001", "idx": 487, "cn": "照着扬羽写的便条，麻利地把东西买齐，然后撤了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_001", "idx": 496, "cn": "萤「姆」地一下目光一凝，开始四下张望。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_001", "idx": 507, "cn": "「这么说来，好像是呢」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_001", "idx": 617, "cn": "「实机做出来之后还能不能腾出时间试，也很悬」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_001", "idx": 622, "cn": "扬羽的气势、气力、推进力。那是「总之往前冲，把新型滑翔机做出来」这种压倒性的意志。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 48, "cn": "结果被她当成了晨练，害得我跟那些同样从早上就一身汗臭的运动部家伙被一视同仁。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 79, "cn": "什么啊？　为什么大家如同失去感情般、脸上一副呆呆的样子？%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 235, "cn": "啊、鼻子伸得老高。这就是得意洋洋这个词形容的表情哦。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 286, "cn": "连已经变成死语很久了的『硬派』的风气都混在其中，像是体现男子气概的他们――。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 328, "cn": "旅游部的部长、虽然学年在我之上、但我却知道他的容姿。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 347, "cn": "「再者说来小鸟原本的知名度就高得一塌糊涂。\\n　正因如此所以对方才给我们答复OK的」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 398, "cn": "「扬羽学姐要是不来的话，议题就没什么太大推进呢……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 489, "cn": "不行的、我觉得在这个战场没有战胜这个人的胜算。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 520, "cn": "如果没有女生看着的话、 男生――“这帮臭小子”这样的称呼会更贴切一点吧、无耻，下流、而且变得狂放不羁。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 524, "cn": "「只有女生的话倒是非常自在」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 649, "cn": "「因为像是需要不少东西。\\n　得瞒着飞冈、去把材料备齐回来才行」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 662, "cn": "……直到回到宿舍我才发觉、「讨好」这个词、原来也暗指让人乘上滑翔机的那层意思。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 674, "cn": "那个谜一般话语的含义――到学校以后我就明白了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 685, "cn": "「听说你们关系好到一个冰淇淋两个人分着吃，是这样吧？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 705, "cn": "为了让飞冈的视线从滑翔部移开的佯攻、被学姐误解成了那种事……我大汗淋漓地解释着这些。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 723, "cn": "「……这样犹豫不定也不太好吧？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_002", "idx": 748, "cn": "大家那副古怪神情、微妙气氛的原因是这个啊。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_003", "idx": 1, "cn": "「哟—、小萤、今天也好可爱～♪」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_003", "idx": 6, "cn": "因为每天都过来的缘故、慢慢地就混得脸熟了……岂止是脸熟、都这样对待。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_003", "idx": 113, "cn": "「眼睛放出熊熊烈火。\\n　出门时候也是充满气势。如火球一般」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_003", "idx": 356, "cn": "「怎么可能会这样———！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_003", "idx": 390, "cn": "唔哦哦哦、我将自己尘封已久的黑历史给挖出来了！%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_003", "idx": 583, "cn": "和奋发努力同样的、放松心情，拓宽视野、做到不忘记冷静的判断。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_003", "idx": 591, "cn": "这种时候，真是要感谢这份常年交情。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_003", "idx": 706, "cn": "一下子感觉扬羽的背后出现了人影――说时迟那时快、“那个”已经来了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_003", "idx": 794, "cn": "「可不是这种程度。往轻了说也是退学」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_004", "idx": 23, "cn": "我使劲颠着锅，把大盘子盛得满满的，将冒着热气的炒菜搬到桌子上。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_004", "idx": 84, "cn": "「啊啊原来如此，血液闻起来有铁腥味呢，\\n　呃，制裁确定！？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_004", "idx": 142, "cn": "阿勒，感觉听到了铆着劲发出来的声音。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_004", "idx": 231, "cn": "唔，那边两个人，不知为何看着我这边贼笑，偷偷地交谈着。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_004", "idx": 255, "cn": "「啊啊，不能拍不要拍，要拍得先找经纪人\\n　不行啦啊啊不行不行，都怪这副容貌太过美丽了啦」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_005", "idx": 59, "cn": "只是今天不知为何，唯独这份沉默让人莫名地静不下来。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_005", "idx": 120, "cn": "脱下湿透的背心，连衬衫都湿透了，胸罩便毫无遮拦地露了出来！%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_005", "idx": 121, "cn": "因为面朝她，所以胸罩隆起的状态以及立体构造可以看得一清二楚！%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_005", "idx": 342, "cn": "朝上的胸部顶点，那颗颜色漂亮的乳头，正轻轻起伏着。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_005", "idx": 346, "cn": "扬羽屏息。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_005", "idx": 511, "cn": "我压在扬羽的身上，观察着扬羽肚子的起伏，配合着那节奏。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_005", "idx": 653, "cn": "「动的话……让它动的话……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 68, "cn": "因为我们已经，不是外人了……！%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 72, "cn": "仍然闷热的夏夜，温吞的夜气中洒下淡淡的月光。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 107, "cn": "「1648年威斯特伐利亚和约，1689年权利法案 \\n　1713年乌特勒支条约，1748年亚琛和约，1763年巴黎和约……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 115, "cn": "只是对我和小鸟来说，今天考的是实习类科目，临时抱佛脚也不管用，这也是很大的原因。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 132, "cn": "「都这时候了，再教也改变不了什么」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 146, "cn": "可是不只小鸟，风户姐妹和宿舍里的其他人也一样，丝毫没有怀疑过发生过“那种事”的样子。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 235, "cn": "「我会给你做个示范，你看着我，在脑子里模拟练习，然～后放松就好啦」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 308, "cn": "说实话，胸膛雀跃得几乎发痛，这点我不否认。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 358, "cn": "这段发言比任何严酷的比赛都要激烈，我气喘吁吁，汗珠滴落。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 371, "cn": "就像等着自己队的选手领头冲进终点时，那种欢喜即将爆开的一瞬前的心境。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 552, "cn": "「要开始制作了，不用脚，全靠上半身就能操纵的驾驶舱」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 585, "cn": "「而且，要是那也不行，登山队长亨特和一位叫诺伊斯的人，作为第三队挑战的计划也已经定好了」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 601, "cn": "「因为这其中也包含了我要飞的心愿」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 646, "cn": "制作滑翔机最为优先。这是我们的梦想。所以要专注这边。其次再考虑告白和交往的事情。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 660, "cn": "「你去给我问清楚」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 667, "cn": "「我都心累了。找个湖跳进去，去治治你那糊涂的脑子吧！这是会长的命令！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 735, "cn": "「哎呀，碧哥哥正打算干些野兽禽兽的事」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_006", "idx": 754, "cn": "「嗯。就在被碧哥哥紧紧抱住的同一个地方，一边想着这件事，一边滚来滚去」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_007", "idx": 101, "cn": "「不要太大、也不要太小、形状好、还很敏感。\\n　碧哥哥的胸部品味好麻烦。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_007", "idx": 199, "cn": "我身体越是发热，脑中浮现的另一张面孔就变得越鲜明。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_007", "idx": 625, "cn": "「弄、弄过了、在那、之后……！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_007", "idx": 627, "cn": "「那个……自己弄了，在那之后？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_007", "idx": 629, "cn": "快感把思考力磨钝了，只能说出最直白的话。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_007", "idx": 635, "cn": "「我、我也在那之后……自己撸了……！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_007", "idx": 684, "cn": "就那样一直流着……在这种地方……真不像样――这样的羞耻心又回来了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_007", "idx": 806, "cn": "上次体会过的、飘飘欲仙的快感，在脑海深处浮现――。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_007", "idx": 814, "cn": "扬羽把重心压到腰上，大腿和臀部缓缓降下。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_007", "idx": 842, "cn": "我把手放到身侧扬羽的大腿上，往腰间来回抚摸。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_007", "idx": 877, "cn": "扬羽紧紧搂住我的脖子。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_007", "idx": 927, "cn": "扬羽全身受到与自己动作完全不同的刺激，开始露出前所未有的凌乱姿态。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_007", "idx": 1000, "cn": "而承受着这一切的扬羽，被痉挛的阳具猛烈冲撞着内侧……。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_008", "idx": 39, "cn": "「本来还想趁着谁都没起床，\\n　久违地一个人到处晃悠的呢。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_008", "idx": 75, "cn": "「呐。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_008", "idx": 82, "cn": "「昨天的我，借由扬姐姐的手，\\n　奉召驾去瑶池。南无南无阿门」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_008", "idx": 225, "cn": "扬羽背后那东西，是用塑料管搭成的框架里带着座椅和屏幕，像是游戏中心里的大型机台。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_008", "idx": 494, "cn": "现在那些讲话，不只是靠场面上的气势，还要把该定的事情好好定下来，是这么一回事吧。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_008", "idx": 495, "cn": "对我来说，在自行车竞技里好几次经历过从部员中决定大赛出场成员的场面，所以这我非常明白。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_008", "idx": 519, "cn": "「不，我的话还是算了吧。\\n　这已经是，你们的机体，也是你们的梦想了。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_009", "idx": 128, "cn": "「你们俩，吵过架吗？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_009", "idx": 386, "cn": "「说得也是哪。被甩了。这是相当大的打击啊。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_009", "idx": 426, "cn": "「大家也，已经，要四分五散了――\\n　已经，再也不能在一起玩了，我意识到了这一点。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_009", "idx": 525, "cn": "我和小鸟，还有大家，对滑翔机的珍视都没有变。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_009", "idx": 550, "cn": "随着扬羽的笑，堵在我心中的东西，也融化般流逝了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_009", "idx": 565, "cn": "我完全没想到这方面。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_009", "idx": 573, "cn": "我原本的想法，差不多是自己做的东西出了事故、自己担着也无可奈何，这种程度的心情……。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_009", "idx": 665, "cn": "因为羞耻感已将我贯穿了吗？我的内心反倒回归到异常冷静。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_009", "idx": 718, "cn": "我把自己的拳头对上了达也哥的拳头。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_009", "idx": 737, "cn": "小鸟生气了，想从自己的座位来操作，我不得已到着陆前都收敛着动作。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_009", "idx": 747, "cn": "「确实，非常不好驾驭啊。跟之前的完全不同呢。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_010", "idx": 23, "cn": "接着，终于――二人的身体重叠在一起了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_010", "idx": 29, "cn": "嘴唇交叠，彼此摩擦。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_010", "idx": 449, "cn": "扬羽转头望向我，害羞得满面通红，诉说道。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_010", "idx": 474, "cn": "那身姿、那娇声、那灼热，都让我胸中的欲望无止境地膨胀！%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_010", "idx": 696, "cn": "「啊、啊啊……好硬……这么的、啊啊，好厉害、哈啊……\\n　嗯、呜、哈呜、啊、啊嗯！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_010", "idx": 720, "cn": "扬羽发出泣声，手脚也强烈地颤抖着。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_010", "idx": 801, "cn": "已经空了的阴道口，随着我的运动也一跳一跳的，像泉水一般涌出黏液。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_010", "idx": 856, "cn": "啾哇哇的，与其说是喷出更像是漏出来，滚烫的东西从前端……流出来……！%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_010", "idx": 930, "cn": "就算让扬羽用字谜加谐音梗的套路说出「喜欢」两个字，也毫无意义。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_010", "idx": 958, "cn": "「调查显示，两天后――也就是明后天，\\n　有发生阵晨风云的可能性！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_011", "idx": 107, "cn": "「我状态不错，就交给我吧」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_011", "idx": 204, "cn": "「当然。这种大事件，哪有放过的道理\\n　这样去劝，对方也兴致勃勃」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_011", "idx": 212, "cn": "「对对对。才让我们用上各种器材、\\n　给我们行各种方便，呢……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_011", "idx": 225, "cn": "扬羽催促着，大家吵吵嚷嚷地着手机体的工作。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_011", "idx": 405, "cn": "递给她笔跟笔记用纸之后，她马上记录了下来。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_011", "idx": 473, "cn": "「停止搜寻犯人吧。\\n　也许我们全员都有嫌疑，也可能谁都不是。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_011", "idx": 485, "cn": "我也是，光是忍住不双膝一软跪下去，就已经拼尽全力。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_011", "idx": 679, "cn": "同时身为惠风学园校友的达也哥，挡在我们之间，恭恭敬敬地拉住飞冈。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AGE_011", "idx": 844, "cn": "「要、要在这把那件事拿出来说吗！？\\n　这种事不会说出来的吧！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_001", "idx": 154, "cn": "顺便一提、风户亚纱和依瑠还是一年级生。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_001", "idx": 156, "cn": "既是飞鱼庄的居住者、其真正身份是惠风学园理事长的孙女。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_001", "idx": 163, "cn": "说起来两人最近也加入了滑翔部同好会。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_001", "idx": 242, "cn": "「我拒绝！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_001", "idx": 256, "cn": "昨天去滑空场的时候，试着跟当地滑空团体的人提了这事，有几人表示有兴趣。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_001", "idx": 322, "cn": "不管是我还是扬羽，虽然都被狠狠地说教了一顿，但那只是针对我们闯的祸，心里的想法还是得到了理解。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_002", "idx": 238, "cn": "那大概不是因为大人的考量什么的。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_002", "idx": 509, "cn": "「碧一直泡在滑空场，取得了飞行驾照、\\n　扬羽和小鸟也来我们工厂打工」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_002", "idx": 544, "cn": "「那种感觉真不可思议……。\\n　明明滑翔机能飞上天是理所当然的」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_003", "idx": 83, "cn": "从她身后，当事人本人，%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_003", "idx": 149, "cn": "天音学姐在稍远处，静静看着我们对那不会说话的滑翔机说话。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_003", "idx": 181, "cn": "学姐一脸没自信地瞟了我们一眼。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_003", "idx": 513, "cn": "「说不定，\\n　又要给我们来一手令人难以置信的大乌龙。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_003", "idx": 551, "cn": "脸红着的学姐，含糊其辞地说了些什么，渐渐地低下了头，回过神来已经快哭了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_004", "idx": 227, "cn": "「天音姐，终于要开始制作了呢。\\n　天音姐所设计的滑翔机！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_004", "idx": 408, "cn": "然后，用那种抬眼看人的眼神望着我的学姐，又害羞似的红着脸。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_004", "idx": 828, "cn": "我的那货从刚开始，就一直在裤子里被勒得紧紧的。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_004", "idx": 1033, "cn": "仿佛是在诉说快感一样，学姐说着话，声音也在颤抖着。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_004", "idx": 1039, "cn": "学姐慢慢地放松了全身，最后扑地一下倒了下来。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_005", "idx": 118, "cn": "看来今天早上有好好戴胸罩，但即便如此还是非常柔软。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_005", "idx": 249, "cn": "我用掺杂着兴奋的声音一个人说道。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_005", "idx": 322, "cn": "我们的干劲也高涨得不行。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_005", "idx": 592, "cn": "老哥从开到机库前的小货车上走了下来。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_005", "idx": 651, "cn": "用这架滑翔机。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 71, "cn": "小鸟抱着放在膝上的小号波士顿包说道。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 94, "cn": "虽然不能说这样一下就冰释前嫌，但据小鸟说，那件事之后双方的隔阂多少还是变浅了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 128, "cn": "因为亚纱她们是小鸟的学妹，所以在云雀姐眼里就比平常可爱好几倍。明明本身就很可爱了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 147, "cn": "「……呃，不只是两个人而已哦！\\n　佳奈子也在啊」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 182, "cn": "「好像是」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 255, "cn": "「我们在只有大人的聚会上感觉很无聊\\n　所以她到这边和我们玩了」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 286, "cn": "老哥把目光落在那句话上，沉默了一会。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 316, "cn": "对学姐来说，成功也好失败也好都只是意料之中，那确实足以成为让她觉得人生无聊的理由吧。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 339, "cn": "「在遇到天音之前，易鸟活得很无聊。\\n　做什么都无意义，没有什么能够共享欢乐的朋友」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 432, "cn": "但是，论吃得豪爽到把美人形象破坏殆尽的程度，就要数我的女友了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 712, "cn": "那身体摸起来就像棉花糖似的，比基尼也陷进了那软软的肉里。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 790, "cn": "「（真是一幅绝景……）」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 820, "cn": "正好触碰到了阴茎系带敏感的地方。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 1070, "cn": "「本以为，你是对这种事完全没兴趣的人……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_006", "idx": 1107, "cn": "「嗯，嗯……射出来吧……碧的精液，\\n　请射在，嗯嗯，我的子宫里……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_007", "idx": 127, "cn": "倒不如说像是助阵一样，大家一齐瞪着飞冈。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_007", "idx": 377, "cn": "我发出了沉默的怒声，操作鼠标终止了动画。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_007", "idx": 544, "cn": "「刚才在网上找到的。\\n　好像是叫足交……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_007", "idx": 545, "cn": "「那里写着，有年长恋人的男性\\n　很多人喜欢这样的。真的吗？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_007", "idx": 742, "cn": "两手双膝撑在地上，垂头丧气。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_007", "idx": 767, "cn": "闲得无聊，于是就坐到椅子上放松一下。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_007", "idx": 793, "cn": "学姐操作鼠标，关掉电脑的电源。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_007", "idx": 902, "cn": "考虑到是清晨，而且条件也和平时不同，必须要飞到上空两千米处才行。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_007", "idx": 1130, "cn": "「我在一年级的时候，就是美鹭的班主任。\\n　她是个让人担心的孩子……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_007", "idx": 1245, "cn": "如鲠在喉般说不出话。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_007", "idx": 1254, "cn": "「她要我保管……一封信」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_007", "idx": 1261, "cn": "「信……？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_008", "idx": 108, "cn": "扬羽轻轻抚着因为担心学姐而快要哭出来的小鸟的头。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_008", "idx": 214, "cn": "以一个不可能实现的梦为借口来骗了你。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_008", "idx": 253, "cn": "从下方露出来的是——映着雨云、隐隐发亮的灰暗机翼。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_008", "idx": 292, "cn": "像是要攀住平放在地上的主翼那样。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_008", "idx": 295, "cn": "我朝学姐喊了一声，学姐就突然举起双手，接着用手里拿着的石头击打主翼。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_009", "idx": 276, "cn": "得益于此，在电脑上积累下来的训练，似乎派上用场了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_009", "idx": 464, "cn": "——以一个不可能实现的梦为借口来骗了你。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_009", "idx": 536, "cn": "使得横跨天空的云中回廊出现在眼前。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_009", "idx": 598, "cn": "「如果硬要这么说\\n　起飞前不是就可以载上它了吗……单论那只鸭子而言」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_009", "idx": 603, "cn": "「要不学那个人那样，当个超级留级生」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_009", "idx": 618, "cn": "「景色怎么样，学姐」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_010", "idx": 172, "cn": "「真是的，学姐的嘴唇全是酱汁味！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_010", "idx": 279, "cn": "「帮我们在这里望风，\\n　过后让你把黄瓜吃个够！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_010", "idx": 414, "cn": "「哈啊，哈啊，呼，呼……啊啊恩！！嗯，啊啊！！\\n　不、不要……啊啊，嗯嗯……不要滚那里……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_010", "idx": 620, "cn": "「一、一直顶到最深的地方……\\n　龟头的部分还一直在刮最舒服的地方…………」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_010", "idx": 759, "cn": "我抱起塞满了私人物品的纸箱回过头来，扬羽和小鸟好像正聊得入神。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_010", "idx": 794, "cn": "虽然离跑道稍微有点远，但是能用拖车搬运滑翔机，这点倒是和以往相同。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "AMA_010", "idx": 796, "cn": "其实，顾问从天音换回了以前那位山野边老师。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_001", "idx": 277, "cn": "「像是温柔啊，值得依靠啊，要找的话优点还是有许多的\\n　……可是呢，当我发觉时，就已经坠进去了」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_001", "idx": 301, "cn": "「好啦，快说说。来来，你不是赢了我吗？\\n　这点小事总做得到吧」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_001", "idx": 452, "cn": "小鸟这家伙。这个话题就别再提了行不行。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_001", "idx": 477, "cn": "「各种东西和人的气味混在一起似的――\\n　该怎么描述呢。总之就是让人舒适的气息」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_001", "idx": 506, "cn": "全校集会与年级集会，再就是说一些升学就业的话题以及学校的一些活动，之后马上就解散了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_001", "idx": 526, "cn": "「哪需要这么作弄我啊」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_001", "idx": 645, "cn": "「恩，是的。我努力了」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_001", "idx": 709, "cn": "另一方面，在这期间，滑翔部的活动，也终于要撞上下一个——名为“飞行”的最终阶段之前的最后一道障碍了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_001", "idx": 791, "cn": "――洋装店，小饰品店，玉石店，音像店，还有其他各种各样的。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_001", "idx": 1119, "cn": "「…………（看书中）」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_002", "idx": 66, "cn": "「明明用这样难为情的姿势压倒了我，\\n　事到如今又说什么呢？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_002", "idx": 130, "cn": "即便是这样的状况，亚纱酱也表现出了一副放心的样子。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_003", "idx": 46, "cn": "「没什么，虽说学长鼓励过我好多次，\\n　但我果然还是没觉得自己有派上什么大用场――」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_003", "idx": 70, "cn": "大家并没有给予她特别的宽容。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_003", "idx": 91, "cn": "「臭味就是不一样啊，从根本上」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_003", "idx": 98, "cn": "那个，我自己呢，正一个人跑着模拟器，也算是为明天的试验飞行提前演练……%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_003", "idx": 127, "cn": "「我是这么认为的」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_005", "idx": 322, "cn": "正因为不会飞才能够品味得到，这正是不会飞的人才有的奢侈。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_005", "idx": 328, "cn": "抑或想要抓住什么重要的东西，想要往更高的地方去。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_005", "idx": 407, "cn": "滑翔机经过一次又一次的改良，又添了一双崭新的翅膀。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "ASA_005", "idx": 426, "cn": "或许正是这种心情，才是推动这个世界的航空技术进步的动力吧。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_001", "idx": 494, "cn": "浮起装模作样的微笑，%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_002", "idx": 652, "cn": "「别，别啊，抱歉，我是开玩笑的！\\n　别做出这副表情啊」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_003", "idx": 550, "cn": "这位是，五十岚达也。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_003", "idx": 663, "cn": "「收拾得很干净嘛。\\n　在我想象中是更……像垃圾场那样的」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_004", "idx": 73, "cn": "出了走廊之后，我看见羽羽音同学正纠结着“是往前走呢，还是回去呢”，在教室门口来回徘徊。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_004", "idx": 178, "cn": "「话是这么说，可夏天要是不每天打扫的话，\\n　霉菌就会长出来」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_006", "idx": 33, "cn": "因为醒来时的冲击，大部分已经不记得了，不过还是能想象得到是关于什么的梦。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_006", "idx": 57, "cn": "早苗小姐的声音莫名兴奋，我有些摸不着头脑，但还是随便换了件衣服出了房间。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_006", "idx": 104, "cn": "忙得要命根本没那个时间。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_006", "idx": 113, "cn": "「好像在国内也是数得上号的商业设施。\\n　现在是跟风车之丘齐名的，风浦的新景点哦」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_006", "idx": 145, "cn": "我像达也哥对我做的一样，把萤的头发揉得乱七八糟。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_006", "idx": 324, "cn": "那是天音学姐托付的零件。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_007", "idx": 55, "cn": "我和羽羽音同学也像欣赏艺术品一般，百看不厌似地看着流线型的机身。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_009", "idx": 214, "cn": "关于宝路那一项，因为扬羽认识伊藤先生，所以她就请我们进了院子。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_009", "idx": 543, "cn": "「但是，在登上山坡之后，\\n　冲下陡坡时的感觉真是舒服得不得了」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_009", "idx": 578, "cn": "如此一想，羽羽音同学还是第一个，能让我敞开心怀说出这些的人。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_010", "idx": 179, "cn": "如此小声说道后，学姐把照片捧在手上，满脸怀念地凝视着。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_012", "idx": 221, "cn": "学姐的话让我们端正了姿势，郑重其事，洗耳恭听。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_012", "idx": 248, "cn": "「但是我好歹还算有飞行执照哦。\\n　必要的证件一应俱全呢」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_013_C", "idx": 118, "cn": "小鸟当时调整了纸飞机的机翼，让飞机漂亮地在空中转了一个圈。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_013_C", "idx": 183, "cn": "我在电脑前坐下，迫不及待地开始了练习。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_014", "idx": 67, "cn": "「在上面涂上树脂，\\n　再铺一层玻璃纤维毡\\n　然后再涂……如此反复」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_014", "idx": 169, "cn": "确认了她们俩在认真地做着符合社团活动主旨的事情之后，朱莉学姐松了一口气的样子回到了这边。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_014", "idx": 172, "cn": "天音学姐骄傲地答道。\\n她脸上仿佛写着“被表扬了很高兴”。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_015", "idx": 1, "cn": "这是因为在各自被安排任务之后，我们那不断高涨的动力终于有了宣泄口。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_015", "idx": 50, "cn": "如此指导道。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_015", "idx": 554, "cn": "「哼，好帅哦~~」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_015", "idx": 773, "cn": "「呜呜……\\n　你们只是想把杂活都推给我吧……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_016", "idx": 84, "cn": "「我家父母是再婚的。\\n　对方带了一个跟我年龄相近的男孩子……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_016", "idx": 397, "cn": "突然被直呼其名，小鸟吓得跳了一下。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_016_C", "idx": 5, "cn": "我慌慌张张地解释了之后，学姐才露出松了一口气的表情。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_017", "idx": 45, "cn": "「虽然我已经做好了心理准备，\\n　但是实际看了之后还是有点让人却步呢」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_017", "idx": 63, "cn": "刚刚来为扬羽送衣服，非常不幸地被我们抓来的萤。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_017", "idx": 215, "cn": "「而且，跟我也不是完全没关系吧？\\n　我好歹也是校友吧」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_017", "idx": 265, "cn": "检查清单是校友做的，然后天音学姐在此之上加了一些项目。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_017", "idx": 303, "cn": "「我也会支持学姐的」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_018", "idx": 5, "cn": "彻底变得无精打采了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_018_E", "idx": 33, "cn": "「不愧名字是叫小鸟，\\n　很华丽地飞出去了呢」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_018_E", "idx": 233, "cn": "「不了、今天就在这儿。\\n　我得赶紧走了」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_018_E", "idx": 266, "cn": "在拥有如此主张的肉食系女生们的要求下，第一次（略）大赛就这样仓促地开始了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_019", "idx": 20, "cn": "「OB的人，\\n　应该是那样拍到的吧」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_019", "idx": 69, "cn": "只有一点也好，如果能感受到向前迈了一步的感觉，大家都会被这件事鼓舞。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_019", "idx": 409, "cn": "学姐露出一副快要流下口水的表情，快步走了出去。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_019", "idx": 673, "cn": "「不，没事的。\\n　你看……小鸟那么开心」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_019", "idx": 795, "cn": "听到这个消息之后，我们一下子情绪高涨地闹了起来。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_020", "idx": 25, "cn": "正当我们刚完成了一次飞行，歇了一会儿之后，扬羽这么提议道。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_020", "idx": 93, "cn": "那是校友的飞行日志。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_020_B", "idx": 36, "cn": "气温虽然因为破晓还有点凉意，但没有像记录里记载的那么寒冷。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_020_C", "idx": 90, "cn": "「相当遗憾，我并没有这种经验。\\n　易鸟说的那番话，现在也不是很了解。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_020_E", "idx": 9, "cn": "「今天挺凉爽呢—。\\n　这样的话就算不穿内衣也没问题呢～」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_020_E", "idx": 149, "cn": "在即将从操控牵引机的小鸟头顶上方通过之前，我释放了曳航索。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_020_E", "idx": 157, "cn": "之后我抬起头看着天空。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_020_E", "idx": 190, "cn": "「哪里哪里！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_020_E", "idx": 196, "cn": "可是，在这么紊乱的空中，机体不只时常摇晃、也不知道何时会遭遇强阵风。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_020_E", "idx": 282, "cn": "和烟受风吹拂一样，上升气流受到侧向风吹拂的时候，也会扭曲。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_020_E", "idx": 285, "cn": "而是像螺旋一样旋转着，横切过湖面般地移动。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_020_E", "idx": 356, "cn": "「有鸢在飞呢。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_020_E", "idx": 562, "cn": "竟然在那么高的地方，让人一阵目眩。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_021_A", "idx": 27, "cn": "终于，交叠的双唇缓缓离开。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_021_B", "idx": 62, "cn": "「……不能这样，太过分了。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_021_B", "idx": 73, "cn": "这么说着，我把现场监督往旁边拨开。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO1_021_B", "idx": 81, "cn": "向作业员低头致歉之后，我走出了禁止进入的告示牌之外。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_001", "idx": 36, "cn": "刚把床单从洗衣筐里拿出来，就突然被人从后面叫住。哦，是扬羽。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_001", "idx": 59, "cn": "「那真是悲剧」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_001", "idx": 100, "cn": "虽然小鸟刚才装模作样的自称「会长」，其实要是一切都顺顺当当的话，原本是副部长的小鸟应该继任为部长的。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_001", "idx": 109, "cn": "扬羽和小鸟则在达也哥那边的工厂干着活。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_001", "idx": 126, "cn": "「与过去的数据对照比较了一下，\\n　今年的气象条件与发生阵晨风云的年份\\n　非常相似」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_002", "idx": 322, "cn": "我和小鸟、扬羽面露难色，而其他住宿生也只能有些无奈的看着我们。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_002", "idx": 332, "cn": "现在是7月上旬。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_002", "idx": 375, "cn": "房间号也已经从老妈那里听过了吧。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_002", "idx": 559, "cn": "「当时形成了阵晨风云这种不可思议的云\\n　我们就是以此为目标」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_003", "idx": 30, "cn": "虽然部件和器材、靠去达也哥那儿帮忙还能勉强过得去、但我和扬羽去滑翔场的交通费、以及飞行训练的相关费用可不是小数目。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_003", "idx": 97, "cn": "话说回来、这虽然是一些废话、柾次好像和那个吹奏乐团的女朋友分掉了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_003", "idx": 164, "cn": "「你在说些什么。以前不是和达也哥一起、\\n　做过更多的恶作剧么」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_003", "idx": 209, "cn": "「哈啊。姐姐真的是太温柔了啊。\\n　那样的话加入纸牌游戏部不就好了吗」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_003", "idx": 225, "cn": "「但是、姐姐你如此热心什么的、\\n　真是相当稀奇呢。所以才会这么\\n　烦躁么」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_003", "idx": 301, "cn": "「一旦集中起来的话、\\n　就会无视身边的人呢」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_003", "idx": 339, "cn": "至今在正常课程里做过的实习、也从没有造滑翔机这一项。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_003", "idx": 367, "cn": "昨天是拿剩的日式烧饼凑合（话又说回来、大家看起来都吃得很满足）、略显寒酸、所以今晚就稍稍开个荤吧。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_003", "idx": 387, "cn": "小鸟坐在轮椅上趾高气扬地挺起了她那小小的胸膛。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_003", "idx": 651, "cn": "反正不管怎样都要纳新、再说要是这么棒的设备借给我们、干脆无条件答应下来就好了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_003", "idx": 736, "cn": "在精神饱满地低下头的亚纱旁边、依瑠一副闹着别扭的样子、不高兴地别过脸去。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 12, "cn": "「真是的，望月学姐既然都引退了，\\n　明明转去做点别的事比较好……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 132, "cn": "「难道说，生气了吗？\\n　她好像也反对把这里借给我们呢。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 161, "cn": "因为不能随便乱扔东西，所以虽然还有点凌乱，但总算变得相当整齐了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 181, "cn": "「纪念照。\\n　等我们的滑翔机飞起来的时候再拍吧。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 194, "cn": "「我再也不会把依瑠\\n　一个人晾在一边了。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 208, "cn": "「要把玻璃层里的空气\\n　用刷子像挤出去那样，再涂上树脂。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 271, "cn": "「小、小心点喔，亚纱。\\n　这家伙，偶尔会用很认真的表情讲些有趣的事。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 306, "cn": "这样一来，就恢复到想飞就飞的状态了吧――%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 316, "cn": "以前，夺走亚纱重要东西的依瑠，大概是因此稍微出了口气，有时，也会跟着姐姐来到这边。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 321, "cn": "「会是什么样的人呢，\\n　那位天音学姐。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 336, "cn": "「名字是易鸟，\\n　虽然和天音学姐两人复活了滑翔部，\\n　那之后，突然就离开学校了。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 343, "cn": "「你也看过的那片不可思议的云，\\n　我们拿它当目标的事，之前就说过了吧？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 357, "cn": "再来是最后的，飞行计划。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 411, "cn": "在那途中，我陪着小鸟，去向这块土地的所有者打招呼。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 442, "cn": "「对不起，是我的错。\\n　都是我这副身体，才让他们多了一份不必要的戒心……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 457, "cn": "亚纱望着因拔草而沾满泥巴的双手，悲伤起来。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_004", "idx": 465, "cn": "「有关系喔。也借了你们那个地方、\\n　姐姐也被你们卷进去了。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_A", "idx": 69, "cn": "势头相当猛，喉咙咕咚作响。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_A", "idx": 79, "cn": "「而且更进一步，把它做出来、让它飞上天的我们\\n　也真的很了不起啊！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_A", "idx": 193, "cn": "「不过怎么说呢，咱俩总是结伴同行，\\n　就是现在也在一块，事到如今……还提这个？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_A", "idx": 244, "cn": "「起飞！　咻——！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_A", "idx": 263, "cn": "「呜哇，太肉麻了」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_B", "idx": 43, "cn": "虽然看得出她没有想象中那么生气、但态度很是冷淡。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_B", "idx": 44, "cn": "「来这边啦、买了冰淇淋。\\n　草莓味的哈根达斯哦」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_C", "idx": 17, "cn": "「虽然你可能已经知道了，今天没有社团活动，空闲的话\\n　想说偶尔要不要一起放学回去。\\n　你怎么想呢？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_C", "idx": 37, "cn": "「那、回到你这个人特别跑到一年级教室来搭讪别人的姐姐\\n　这个话题」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_C", "idx": 62, "cn": "「实际上又是如何呢。毕竟是突然跑到学妹班上\\n　死缠烂打搭讪的学长。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_C", "idx": 82, "cn": "「亚纱这么说，听起来就好像迟早会有人对你出手一样。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_C", "idx": 134, "cn": "亚纱手指向的前方，是一家挂着『超辣哈瓦那辣椒烤肉卷饼』\\n看板的小吃摊车。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_C", "idx": 183, "cn": "「亚纱是大胃王！？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_D", "idx": 229, "cn": "小鸟的手刀，华丽地在天音学姐的发缝上炸裂！%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_D", "idx": 309, "cn": "小鸟和扬羽在一旁窃窃私语，天音学姐则打量着改造中的机体。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_D", "idx": 324, "cn": "我们把设计图上的所有零件都设想实际造一遍，做了贴近现实的推演。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_D", "idx": 336, "cn": "「姐姐？？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_D", "idx": 348, "cn": "「……什么啊，连姐姐都一头热。\\n　真是，像傻瓜一样。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_D", "idx": 402, "cn": "那个笑容有些僵硬的自己。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_D", "idx": 423, "cn": "学姐「咚」地一声，自豪地挺起了胸膛。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_D", "idx": 444, "cn": "「毕竟也能算作学校的成绩、\\n　也是不错的宣传。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_D", "idx": 456, "cn": "虽然一副目瞪口呆的样子，朱莉还是对于新型风车建造计划，向学姐表明了参加意愿。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_005_D", "idx": 479, "cn": "「嗯，我也是这么想。\\n　但老师们觉得，把难得的望月天音这样的「资源」，\\n　白白分给社团是一种浪费，所以反对。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_999", "idx": 2, "cn": "「我送你到宿舍那边吧。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "CO2_999", "idx": 41, "cn": "「该说是精诚所至……金石为开吗。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_001", "idx": 58, "cn": "最近有着好多莫名其妙的羡慕着我的人，近来我的行动，可能有些考虑不周。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_001", "idx": 66, "cn": "「恩，恩—……但，我说到底也只是我自己。\\n　学长这样的比较好！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_001", "idx": 281, "cn": "大概是饭后犯困，私语比刚才少了许多，哈欠倒多了起来，可大家都没睡，一个劲儿硬撑着。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_001", "idx": 466, "cn": "「亚纱偶尔也很直截了当。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_001", "idx": 470, "cn": "对于风车，提出了不一般见解的亚纱。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_001", "idx": 487, "cn": "那笑脸不可思议地，让人觉得崇高而美丽。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_002", "idx": 542, "cn": "不经意间，顺着亚纱的视线望去，目光落在了前方依瑠身上。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_002", "idx": 546, "cn": "依瑠难得地，一边和小鸟、扬羽聊着天一边回家。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_003", "idx": 172, "cn": "果然，一大早还是太刺激了吗？\\n这种感觉我至今还是不太适应，嗯～%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_003", "idx": 303, "cn": "女孩露出了一副惊讶的表情。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_003", "idx": 376, "cn": "对于把成不了人生分数的东西一律当成无价值的人，零分的美德是没法传达的。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_003", "idx": 393, "cn": "「风吹过来就能转，多坦率。\\n　那是我无法理解、也没打算去理解的感性，可就是让我很羡慕。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_004", "idx": 25, "cn": "著名科学家的女儿，理事长的孙女，这种身份我也不想要啊，明明更普通的家庭才与我的分量相称。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_004", "idx": 80, "cn": "「为什么这种孩子，突然摆出一副好好配合的样子？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_004", "idx": 237, "cn": "「亚纱酱和依瑠酱要是互换的话，\\n　亚纱酱和依瑠酱不就得好好谈谈了吗？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_004", "idx": 338, "cn": "说到底，只因为对方是妹妹就拿这词来侮辱人，我实在不懂。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_004", "idx": 466, "cn": "「嘛，也不是经常发生，\\n　而且都是些微不足道的争执」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_004", "idx": 485, "cn": "就好像眼前这个人并不是依瑠酱，而是别的什么人——那样的错觉。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_004", "idx": 551, "cn": "脑海里一片空白，我只能一个劲地呆站在那里。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_005", "idx": 3, "cn": "「啊，嗯—，抱歉……发生了很多」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_005", "idx": 47, "cn": "「……嗯—……虽然我也担心，但这事儿是不是\\n　我不打听比较好呢……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_005", "idx": 50, "cn": "佳奈子姐先是露出了一副不太接受的表情，好在之后也似乎体察到了情况，于是不再深究。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_005", "idx": 306, "cn": "家里还有嘲笑我不成器的亲戚。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_005", "idx": 396, "cn": "「总觉得。学长今天给人这种感觉」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_005", "idx": 452, "cn": "一直无意义地烦恼不符合我的性格。从以前起就是靠硬碰硬把事情解决掉的类型。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "HUT_005", "idx": 578, "cn": "亚纱酱露出了一副为难的样子。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_001", "idx": 64, "cn": "「明白了就快点动手——」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_002", "idx": 88, "cn": "「他……不是那样的」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_002", "idx": 317, "cn": "「你还真是自以为是呢。\\n　我觉得小鸟要是没你在的话，一定也没问题呦」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_002", "idx": 653, "cn": "「好了好了，可没有时间再这样呆呆看着喽！\\n　来把滑翔机搬上拖车吧」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_002", "idx": 932, "cn": "在承受着G的驾驶舱里，小鸟拼命地回答着。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_003", "idx": 252, "cn": "我一边小声说着，一边用抚摸着小鸟头发的手把她拉到身旁，再次把嘴唇重合。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_003", "idx": 264, "cn": "小鸟呆呆地摇了摇头。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_003", "idx": 508, "cn": "亚纱以一副充满敬意的表情，注视着自己所制作的机翼。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_003", "idx": 795, "cn": "小鸟把哈特抱上了膝盖，抚摸着它的脊背。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_003", "idx": 832, "cn": "——我希望碧君能多跟我说些更深入的事！%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_003", "idx": 1305, "cn": "「啊……不碰腿……来做」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_003", "idx": 1386, "cn": "我不由得停下动作时，%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_003", "idx": 1454, "cn": "「会疼……只，只稍微……忍一下……！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_003", "idx": 1547, "cn": "被这么一动，床单掀了起来。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_003", "idx": 1550, "cn": "但是却不由得从手指的缝隙中，仔细地凝视着！%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_003", "idx": 1591, "cn": "在此之前，我应该完成一项只有现在可以做的任务——我在班级里名列前茅的天才头脑如此主张道。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_003", "idx": 1636, "cn": "「嗯啾……啾啾……嗯啾……啾……\\n　啾、啾，嗯嗯……嗯啾啾……啾啪」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_003", "idx": 1747, "cn": "「呼呼……心跳得好快啊」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_004", "idx": 162, "cn": "「虽然不是很明白，但是感觉不错。不过……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_004", "idx": 326, "cn": "堪称日本数一数二的复合商业设施，Windy里自然也设有复合影城。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_004", "idx": 334, "cn": "我和小鸟对于飞行场景特别兴奋，看到恋爱情节时又有些心酸。最后，还为那强行圆满的结局而心情振奋。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_004", "idx": 435, "cn": "虽然小鸟仍有些不能释怀的样子，但还是点了点头。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_004", "idx": 521, "cn": "「总算要尝到了呢，传说的拿破仑蛋糕」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_004", "idx": 571, "cn": "「就是就是，笑起来的话更加可爱了哦。\\n　再怎么说也是自称cool beauty的吧」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_004", "idx": 582, "cn": "「牵手嘛，不走路的时候随时都能牵」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_004", "idx": 694, "cn": "小鸟固执地说道。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_004", "idx": 846, "cn": "这是为了防患于未然而不得不掌握的操作事项，现在还没有记住的必要。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_004", "idx": 849, "cn": "小鸟握住操纵杆和操作方向舵的摇杆。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_005", "idx": 217, "cn": "在这片一望无际的空地上，只有太阳能电池板和风车。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_005", "idx": 298, "cn": "「在那么慌张的情况下，你还真能应对得这么准确。\\n　不害怕吗？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_005", "idx": 342, "cn": "「也是呢。二年级分到同一个班的时候，我还在想怎么办呢……哦？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_005", "idx": 470, "cn": "扬羽应该也被委婉地叮嘱过，不要说出去。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_006", "idx": 230, "cn": "『她回到那边之后，我和内人聊过。\\n　要是没有那场事故，现在一定每天都能那样度过』%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_006", "idx": 335, "cn": "「但是很难一直维持这个速度，不过在终点前冲刺时，我会毫无保留地骑，速度相当快」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_006", "idx": 401, "cn": "但是在尾旋改出练习中，小鸟一点也没有害怕。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_006", "idx": 432, "cn": "虽然自己都觉得这想法很丢人，但如果不靠这点念想撑着，我会消沉到连正常都维持不了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_006", "idx": 531, "cn": "我也没兴趣就是了。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_006", "idx": 595, "cn": "以随随便便的态度说完后，小鸟「嘿嘿……」地笑了起来，抚摸着我的胳臂。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_006", "idx": 643, "cn": "「啊……耳、耳朵……好痒啊，不要……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_006", "idx": 761, "cn": "小鸟性感的呻吟声，在浴室内不断回响，听起来比实际的声音要大上数倍。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_006", "idx": 775, "cn": "「再用力一些没问题吗？会感到痛吗？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_006", "idx": 859, "cn": "我正想把她抱过来，小鸟却自己扑到了我身上。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_006", "idx": 922, "cn": "我的龟头冠部似乎在她的体内不断拉扯着。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_006", "idx": 942, "cn": "「那个，你有意识到，自己正在说一些多么色情的话？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_006", "idx": 1231, "cn": "「米饭和味噌汤也有哦，我去端上来」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_007", "idx": 4, "cn": "被季节、时段、上空的气压强度等因素所左右，即便是同样的路线也无法以同样的方式进行飞行。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_007", "idx": 101, "cn": "「望月，这件事是你的责任。\\n　都怪你把这个顾问揽了下来！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_007", "idx": 343, "cn": "「您若说不许她飞、那她就飞不成。\\n　但求您……至少、让她看到最后！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_007", "idx": 644, "cn": "这么一来、就需要拉得动强力橡胶绳的人力。理论上或许行得通、实际上近乎不可能。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_007", "idx": 691, "cn": "「为、为什么学生会长会在这里！？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_008", "idx": 272, "cn": "「你有未来可言吗……\\n　从学校退学，回老家，之后呢……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_008", "idx": 326, "cn": "行李这么少，让人不禁觉得，羽羽音小鸟这个女孩子本身的存在，仿佛渺小得可怜。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_008", "idx": 826, "cn": "过了那里，就是很长一段下坡路。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_008", "idx": 851, "cn": "在两条路汇合的地点，我前方30米处，一辆眼熟的WAGON穿了过去。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_008", "idx": 961, "cn": "「之后只能一直仰望天空度日，\\n　我不喜欢这样……！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_008", "idx": 1031, "cn": "「好了，好了，没时间给你们感慨！\\n　天音学姐请把飞行的变更点\\n　给他们两个说一下」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_008", "idx": 1178, "cn": "因为刚刚的加速所以机头有向下的趋势，导致高度有所损失。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_008", "idx": 1219, "cn": "我一边协助小鸟，一边等待着目标出现。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_008", "idx": 1304, "cn": "如果能进入这股回旋乱气流里上升的那一侧，应该就能转移到山岳波上去。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_009", "idx": 151, "cn": "似乎像在问“这是怎么回事？”。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_009", "idx": 379, "cn": "「目睹了Morning Glory奇迹般的美景，\\n　心灵肯定被洗涤了吧」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_009", "idx": 600, "cn": "「……小鸟的这里，都湿了呢。\\n　连内裤都湿透了」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "KOT_009", "idx": 963, "cn": "在房间里和我H……不对，是和我做了爱的交流之后，小鸟稍微沐浴一番，便带着哈特去了外面。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_001", "idx": 44, "cn": "看来对于这个答案，依瑠也显得有些吃惊。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_001", "idx": 216, "cn": "「她是不是以为，学长是为了伤害自己\\n　才拒绝我的？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_001", "idx": 244, "cn": "如鲠在喉，难以开口。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_001", "idx": 285, "cn": "依瑠明确地，用如平常一样严厉的口吻断言道。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_001", "idx": 347, "cn": "「当时好像是在犹豫呢，所以我就邀她来了。\\n　犹豫的话就赶紧过来，我是这么说的。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_001", "idx": 453, "cn": "若将刚刚她们二人的对话概括起来，只能想到是我的原因。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_001", "idx": 508, "cn": "「哈？我才不是看见小鸟学姐才笑的好吗。\\n　不过，我确实老是在拿她开涮就是了。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_001", "idx": 632, "cn": "总觉得，不知道应该说是习以为常，还是说神经大条，讨论着些不明所以的事。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_002", "idx": 396, "cn": "「我并没有觉得这样很痛苦。\\n　我一直都是带着这种想法生活着。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_003", "idx": 36, "cn": "「不是啊。总觉得这种气味有点像，\\n　……女孩子的柠檬汁？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_003", "idx": 58, "cn": "「这里……好像叫阴蒂来着。\\n　内裤撑得紧紧的膨胀起来。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_003", "idx": 60, "cn": "「呀呀呀呀呀呀呀呀！　喂，别这样，\\n　别一直戳弄我啦，内裤会脏的……啊！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_003", "idx": 242, "cn": "「是吗？　可是，我就挺喜欢这个大小的。\\n　胸部可不分什么贵贱哦」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_004", "idx": 531, "cn": "「几乎所有努力都变得没有了意义。做这种事，\\n　什么也得不到，也不会被任何人表彰。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_004", "idx": 566, "cn": "「总之，先去确认是否可行。\\n　机会难得，学长也请一起来吧。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_004", "idx": 571, "cn": "她家从学校坐电车过两站，再出站转乘十五分钟公交才到。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_004", "idx": 588, "cn": "「我经常被人说，和爸妈哪个都不像。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_004", "idx": 668, "cn": "「要飞向天空可是很危险的事，从那么高的地方掉下来，人理所当然就会死。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_004", "idx": 720, "cn": "「……唔哈哈，很好很好！　反正就算活着，运气不好照样会死！　真死了，那也就说明她不过就那点程度的女孩罢了。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_004", "idx": 742, "cn": "「你因为太聪明了，视野反而容易变窄。\\n　价值观的转换会成为构思的种子，记住这个比较好。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_004", "idx": 767, "cn": "「……总觉得有些不对劲。」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_005", "idx": 12, "cn": "依瑠这么博学多识，搞不好也对此了解得很详细。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_005", "idx": 123, "cn": "从依瑠那里溢出来的爱蜜的量，也随着这个势头递增。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_005", "idx": 155, "cn": "「我在夸奖你哦。就是说，真不愧是学长。啊嗯！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_005", "idx": 156, "cn": "看来她很高兴，比什么都好。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_005", "idx": 193, "cn": "我用嘴唇轻柔地咬住她可爱小巧的耳朵。接着，依瑠的身体猛地一震。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_005", "idx": 232, "cn": "「嗯、嗯、哈啊啊啊啊啊啊！\\n　不行、要变得奇怪了、啊啊啊！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_006", "idx": 145, "cn": "「姑且、先拿来一下简单的食物和毯子。\\n　薯片和杯面、罐头和速食蘸面」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_006", "idx": 183, "cn": "我们把作业分成几个可行的部分，交由依瑠家所拥有的工厂让他们分工合作。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_007", "idx": 96, "cn": "「嗯唔……哈、嗯唔、哈、哈\\n　总、总觉得、我……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_007", "idx": 212, "cn": "「啊、呀、啊、果然还是、这个、舒服、咿！\\n　被突刺、摩擦、那里也好、胸也好、\\n　嗯、呀、啊啊啊！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_007", "idx": 346, "cn": "「好、好的！　来、请射出来吧！\\n　在我的里面满满的……啊！　咕！　嗯！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_007", "idx": 352, "cn": "「我也、又要……又要……！　依瑠的乳头\\n　跟我接吻，乳头就像肉棒一样顶着我的胸\\n　我也、我也、啊啊啊！」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_008", "idx": 3, "cn": "通过无线电，我听到她二人精神满满的声音。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_008", "idx": 10, "cn": "看见她二人如此开心愉悦的在天空来飞旋、总觉得、都有些羡慕了呢。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_008", "idx": 195, "cn": "虽然佳奈子是在夸滑翔部、我却不免觉得像是在夸自己、有些难为情。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_008", "idx": 256, "cn": "我看向滑翔机、用低不可闻的声音自言自语道。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_008", "idx": 413, "cn": "「像理所当然一样存在的东西、\\n　终有一天不再理所当然、\\n　最后只剩下回首的份」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_008", "idx": 490, "cn": "「学长。哪边能牵得更久呢？」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_008", "idx": 496, "cn": "说回来、吃午饭的时候先定一个人、去社团的路上再换另一个、一开始就这样分的话根本不会吵起来……。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_008", "idx": 534, "cn": "「虽然经常听你提起、但到底是怎样的父母啊、\\n　我非常在意……」%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
+{"script": "YOR_008", "idx": 558, "cn": "然后，在桌子的中央，可以看到一张装饰得十分醒目的照片。%K%P", "from": ["pin_fullreview"], "kind": "dlg"}
