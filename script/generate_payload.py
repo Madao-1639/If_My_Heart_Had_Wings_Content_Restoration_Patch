@@ -42,6 +42,10 @@ VERIFY_TMP_DIR = os.path.join(ROOT, 'tmp', 'verify_merge')
 
 # 整档覆盖的交付（相对 asset/ 的路径）；其余归档走资源级合并
 OVERWRITE = ['Rio.arc', 'zh-CN/Rio.arc', 'Script.arc']
+# 文本层可选变体（`script/build_zh_fan.py` 产出）：与 `zh-CN/Rio.arc` 同目标、
+# 不同 payload 文件名，安装器按勾选决定装哪一份。
+FAN_ASSET = 'zh-CN/Rio.arc.fan'
+FAN_KEY = 'zh-CN/Rio.arc#fan'
 LOOSE_DIR = 'RIO'                 # 裸脚本目录（后日谈 SL_*.ws2）
 LOOSE_KEY = 'RIO'                 # 其在 METADATA 中的键
 
@@ -76,6 +80,8 @@ def check_asset_layout():
         for fn in files:
             rel = os.path.relpath(os.path.join(dirpath, fn), ASSET_DIR).replace('\\', '/')
             if fn.lower().endswith('.arc') or rel.startswith(LOOSE_DIR + '/'):
+                continue
+            if rel == FAN_ASSET:              # 文本层变体，不是归档
                 continue
             stray.append(rel)
     assert not stray, 'asset/ 出现未预期的产物 %r（只允许 *.arc 与 %s/ 裸文件）' % (stray[:5], LOOSE_DIR)
@@ -180,6 +186,33 @@ def generate():
             metadata[LOOSE_KEY] = {'kind': 'loose', 'files': files}
             print('  [LOOSE] %s/: %d 个裸文件' % (LOOSE_DIR, len(files)))
 
+    # 可选变体：羽翼文本（与 `zh-CN/Rio.arc` 同目标，安装器勾选）
+    # 入包前过文本层闸：不过就**不带该变体**，官方版照发（文本层失败不得阻断内容发布）
+    fan_asset = os.path.join(ASSET_DIR, FAN_ASSET)
+    if os.path.exists(fan_asset):
+        import importlib.util
+        _spec = importlib.util.spec_from_file_location(
+            'zh_gate', os.path.join(ROOT, 'script', 'checks', 'zh_gate.py'))
+        _zg = importlib.util.module_from_spec(_spec)
+        _spec.loader.exec_module(_zg)
+        _zf, _zi = _zg.run(quiet=True)
+        if _zf:
+            print('  [SKIP] %s: 文本层闸未过（%d 项 / 槽位级 %d 处）⇒ 本次只发官方版'
+                  % (FAN_ASSET, len(_zf), len(_zi)))
+            for _x in _zf[:5]:
+                print('         - %s' % _x)
+            fan_asset = None
+    if fan_asset:
+        info = {'kind': 'copy', 'checksum': sha256_file(fan_asset),
+                'variant': 'fan', 'optional': True, 'target': 'zh-CN/Rio.arc'}
+        out_path = payload_path_for(PAYLOAD_DIR, FAN_KEY, info)
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        shutil.copyfile(fan_asset, out_path)
+        size = os.path.getsize(out_path)
+        total_size += size
+        metadata[FAN_KEY] = info
+        print('  [COPY] %s: %s bytes（可选变体：羽翼译文）' % (FAN_KEY, format(size, ',')))
+
     metadata_file = os.path.join(PAYLOAD_DIR, 'METADATA.json')
     with open(metadata_file, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(metadata, f, ensure_ascii=False, indent=2)
@@ -214,6 +247,12 @@ def verify(metadata):
         for key, info in metadata.items():
             src = payload_path_for(PAYLOAD_DIR, key, info)
             expected = info.get('checksum')
+            if info.get('optional'):
+                state = sha256_file(src) == expected
+                print('  [%s] %s: 可选变体与 asset 同一份字节'
+                      % ('OK' if state else 'FAIL', key))
+                ok = ok and state
+                continue
             if info['kind'] == 'loose':
                 for rel, expect in sorted(info['files'].items()):
                     actual = sha256_file(os.path.join(PAYLOAD_DIR, rel))

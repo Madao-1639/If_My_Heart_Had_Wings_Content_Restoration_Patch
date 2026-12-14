@@ -12,6 +12,8 @@
 6  可复现性          ：当前 asset 哈希 == payload/METADATA.json 的 checksum/files
 7  实机测试          ：人工（打印清单，不自动）
 8  交付项完整性      ：L4 自有交付逐名断言 + GRAPHIC 含 33 张 SL .pna + A-1 lng 槽位
+13 羽翼文本变体      ：可选交付；未构建即跳过，构建了则跑 15 项闸并与官方版逐成员比
+                      （**非阻断**：该变体不能发布时官方版照发，见 generate_payload）
 
 任一闸失败退出码 1。明细写 tmp/final_verification.md。
 """
@@ -40,13 +42,16 @@ EXPECT_F0 = 29
 EXPECT_SL_LNG = {'SL_AGE_001': 851, 'SL_AMA_001': 714, 'SL_HUT_001': 788, 'SL_KOT_001': 875}
 
 fails = []
+warns = []
 lines = []
 
 
-def check(name, ok, detail=''):
-    lines.append('[%s] %s %s' % ('PASS' if ok else 'FAIL', name, detail))
+def check(name, ok, detail='', blocking=True):
+    """`blocking=False` 用于「只影响可选变体」的闸：不过不阻断发布，只记警告。"""
+    tag = 'PASS' if ok else ('FAIL' if blocking else 'WARN')
+    lines.append('[%s] %s %s' % (tag, name, detail))
     if not ok:
-        fails.append(name)
+        (fails if blocking else warns).append(name)
     return ok
 
 
@@ -270,7 +275,12 @@ def main():
             if info['kind'] == 'loose':
                 expected.update(info['files'])
             else:
-                expected[key] = info['checksum']
+                # 变体条目 `zh-CN/Rio.arc#fan` → asset 里的 `zh-CN/Rio.arc.fan`
+                asset_key = key
+                if '#' in key:
+                    _t, _v = key.split('#', 1)
+                    asset_key = '%s.%s' % (_t, _v)
+                expected[asset_key] = info['checksum']
         import hashlib
         cur = {}
         for dirpath, _dirs, files in os.walk(ASSET):
@@ -452,9 +462,36 @@ def main():
     except Exception as ex:                       # noqa: BLE001 —— 闸自身失败也必须报
         check('12 标志词表闸可运行', False, str(ex))
 
+    # ── 13 羽翼文本变体（可选交付；失败只影响该变体，不阻断官方版发布）──
+    fan_path = os.path.join(ASSET, 'zh-CN', 'Rio.arc.fan')
+    if not os.path.exists(fan_path):
+        check('13 羽翼文本变体：未构建（官方版发布不受影响）', True, '')
+    else:
+        try:
+            import importlib.util
+            _spec = importlib.util.spec_from_file_location(
+                'zh_gate', os.path.join(ROOT, 'script', 'checks', 'zh_gate.py'))
+            _zg = importlib.util.module_from_spec(_spec)
+            _spec.loader.exec_module(_zg)
+            _zf, _zi = _zg.run(quiet=True)
+            check('13 羽翼文本变体：判定链/拆格/注音 15 项闸', not _zf,
+                  '%d 项未过 %s；槽位级问题 %d 处' % (len(_zf), _zf[:3], len(_zi)),
+                  blocking=False)
+            # 变体与官方版必须只在 .lng 上不同（这是它能作为「同目标另一版」的前提）
+            _off = read_members(os.path.join(ASSET, 'zh-CN', 'Rio.arc'))
+            _fan = read_members(fan_path)
+            _diff = [n for n in _off if _off[n] != _fan.get(n)]
+            _bad = [n for n in _diff if not n.lower().endswith('.lng')]
+            check('13 羽翼文本变体：与官方版差异只在 .lng', not _bad and set(_off) == set(_fan),
+                  '变化 %d 个成员，非 .lng %d 个 %s' % (len(_diff), len(_bad), _bad[:3]),
+                  blocking=False)
+        except Exception as ex:                   # noqa: BLE001 —— 闸自身失败也必须报
+            check('13 羽翼文本变体：闸可运行', False, str(ex), blocking=False)
+
     # ── 汇总 ──
     lines.append('')
     lines.append('FAILS: %d -> %s' % (len(fails), fails))
+    lines.append('WARNS（不阻断）: %d -> %s' % (len(warns), warns))
     lines.append('')
     lines.append('7 实机测试清单（人工）：')
     lines.append('  - A-1 五个入口：ASA_001→ASA_002、ASA_003→ASA_004、YOR_002→YOR_003、')
@@ -465,7 +502,8 @@ def main():
     with open(os.path.join(ROOT, 'tmp', 'final_verification.md'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(lines))
     npass = sum(1 for l in lines if l.startswith('[PASS]'))
-    print('final_verification: PASS %d / FAIL %d' % (npass, len(fails)))
+    print('final_verification: PASS %d / FAIL %d / WARN %d'
+          % (npass, len(fails), len(warns)))
     for name in fails:
         print('  FAIL ' + name.encode('ascii', 'replace').decode())
     print('明细: tmp/final_verification.md')

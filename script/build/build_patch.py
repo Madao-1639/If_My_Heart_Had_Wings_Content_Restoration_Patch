@@ -253,6 +253,22 @@ def main():
     arcbuild.verify(out, expect_count=len(zh))
     report.append('zh-CN/Rio.arc: %d members' % len(zh))
 
+    # ── 2b. zh-CN/Rio.arc.fan（可选变体：羽翼汉化组译文）──
+    # 阶段 B：只读上一步的官方版产物，派生羽翼版；两版差异**只允许出现在 .lng 成员**。
+    _build_dir = os.path.join(ROOT, 'script', 'build')
+    if _build_dir not in sys.path:
+        sys.path.append(_build_dir)
+    from build_zh_fan import build as build_fan_text        # noqa: E402
+    fan_out = os.path.join(ASSET, 'zh-CN', 'Rio.arc.fan')
+    fan_members, fan_stat = build_fan_text(out, fan_out)
+    fan_map = {n.decode('utf-16le'): d for n, d in fan_members}
+    assert set(fan_map) == set(zh), '文本变体成员表与官方版不一致'
+    stray = [n for n in zh if not n.lower().endswith('.lng') and fan_map[n] != zh[n]]
+    assert not stray, '文本变体改动了非 .lng 成员：%r' % stray[:5]
+    differ = [n for n in zh if n.lower().endswith('.lng') and fan_map[n] != zh[n]]
+    report.append('zh-CN/Rio.arc.fan: %d/%d 个 .lng 有变化（非 .lng 零改动）'
+                  % (len(differ), len(zh)))
+
     # ── 3. 资源归档（补缺 + 按覆盖名单整名替换）──
     # 需求并集按归档分组；G9：33 张后日谈分层立绘 .pna 无条件并入 GRAPHIC.arc
     sys.path.insert(0, os.path.join(ROOT, 'script', 'build'))

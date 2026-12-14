@@ -95169,7 +95169,7 @@
   },
   "zh-CN/Rio.arc": {
     "kind": "copy",
-    "checksum": "73cfa3d1c6b0928f7b84e40ba450d8302f024b50d5f94794d01baf1b0603c701"
+    "checksum": "d73dda0030dc872103631686dc535099fccdca9a25122b5a5e275439ce5640c0"
   },
   "RIO": {
     "kind": "loose",
@@ -95179,5 +95179,12 @@
       "RIO/SL_HUT_001.ws2": "886bf5326ac9584e7d8c7b29aee4c2170287e79161b9bc10b95fb7834be58273",
       "RIO/SL_KOT_001.ws2": "74887a675df9a60598820589740eb854c5216a18ee4127a2043af9d770ec35aa"
     }
+  },
+  "zh-CN/Rio.arc#fan": {
+    "kind": "copy",
+    "checksum": "d7eafd05c65a8e38d52dae1ca06c73ba242f0e346814f30ec0c251eca041bdb3",
+    "variant": "fan",
+    "optional": true,
+    "target": "zh-CN/Rio.arc"
   }
 }

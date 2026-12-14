@@ -22,6 +22,7 @@ Installation:
 条目；非交付元信息（指纹、出处等）会让校验环节报「文件不存在」。
 """
 
+import os
 import sys
 import shutil
 import json
@@ -67,6 +68,24 @@ LABELS = {
     'PCHIP.arc': '后日谈图形(新增整档)',
 }
 KIND_LABELS = {'copy': '整档覆盖', 'merge': '资源级合并', 'loose': '裸文件'}
+VARIANT_SEP = '#'
+VARIANT_LABELS = {'fan': '羽翼汉化组译文'}
+
+
+def split_variant(key):
+    """METADATA 键 → (交付路径, 变体名)；无 `#` 即默认变体。"""
+    if VARIANT_SEP in key:
+        target, variant = key.split(VARIANT_SEP, 1)
+        return target, variant
+    return key, 'official'
+
+
+def entry_target(key, info):
+    return info.get('target') or split_variant(key)[0]
+
+
+def entry_variant(key, info):
+    return info.get('variant') or split_variant(key)[1]
 
 
 def file_sha256(path):
@@ -82,11 +101,17 @@ def entry_kind(info):
 
 
 def payload_path_for(payload_dir, key, info):
-    """METADATA 键 → payload 内的补丁文件路径（与打包侧同一口径）。"""
+    """METADATA 键 → payload 内的补丁文件路径（与打包侧同一口径）。
+
+    变体条目（`zh-CN/Rio.arc#fan`）的补丁文件名为 `<交付路径>.<变体名>`。
+    """
     payload_dir = Path(payload_dir)
+    target, variant = split_variant(key)
     if entry_kind(info) == 'merge':
-        return payload_dir / (key[:-4] + '_patch.arc')
-    return payload_dir / key
+        return payload_dir / (target[:-4] + '_patch.arc')
+    if variant != 'official':
+        return payload_dir / (target + '.' + variant)
+    return payload_dir / target
 
 
 def parse_vdf(vdf_path):
@@ -380,14 +405,44 @@ def select_game_directory():
     return game_path
 
 
-def build_files_to_process(metadata, payload_dir, game_path):
+def select_variant(metadata, preset=None):
+    """询问要安装哪一版文本。无变体条目时直接返回 official。
+
+    `preset` 给定时不询问（供 `--fan-text` 非交互使用）。
+    """
+    variants = sorted({entry_variant(k, i) for k, i in metadata.items() if i.get('optional')})
+    if not variants:
+        return 'official'
+    if preset and preset in variants:
+        return preset
+    print()
+    print("=" * 60)
+    print("中文文本版本 / Chinese text variant")
+    print("=" * 60)
+    print("  1. 官方简体中文（默认）/ Official Simplified Chinese")
+    for idx, name in enumerate(variants, start=2):
+        print("  %d. %s" % (idx, VARIANT_LABELS.get(name, name)))
+    ans = input("请选择 [1]: ").strip() or "1"
+    if ans.isdigit() and 2 <= int(ans) < 2 + len(variants):
+        return variants[int(ans) - 2]
+    return 'official'
+
+
+def build_files_to_process(metadata, payload_dir, game_path, variant='official'):
     """METADATA → 待处理清单（name / game_path / patch_path / output_path / kind）。
 
     交付面由打包侧决定，不在此写死归档名单；loose 条目展开为逐文件。
+    `variant` 选择可选变体（默认 `official` 官方中文，`fan` 为羽翼译文）。
+    变体一律排在默认条目之后，保证「先写官方版、再覆盖成羽翼版」的顺序。
     """
     files_to_process = []
-    for key, info in metadata.items():
+    order = sorted(metadata.items(),
+                   key=lambda kv: (entry_variant(*kv) != 'official',
+                                   kv[0].split(VARIANT_SEP)[0]))
+    for key, info in order:
         kind = entry_kind(info)
+        if info.get('optional') and entry_variant(key, info) != variant:
+            continue
         if kind == 'loose':
             for rel in sorted(info['files']):
                 files_to_process.append({
@@ -399,13 +454,17 @@ def build_files_to_process(metadata, payload_dir, game_path):
                     "output_path": game_path / rel,
                 })
             continue
+        target = entry_target(key, info)
+        label = LABELS.get(target, KIND_LABELS.get(kind, kind))
+        if entry_variant(key, info) != 'official':
+            label = VARIANT_LABELS.get(entry_variant(key, info), entry_variant(key, info))
         files_to_process.append({
-            "name": f"{key} ({LABELS.get(key, KIND_LABELS.get(kind, kind))})",
+            "name": f"{key} ({label})",
             "kind": kind,
             "asset_name": key,
-            "game_path": game_path / key,
+            "game_path": game_path / target,
             "patch_path": payload_path_for(payload_dir, key, info),
-            "output_path": game_path / key,
+            "output_path": game_path / target,
         })
     return files_to_process
 
@@ -451,7 +510,12 @@ def install():
     print("检测到补丁文件")
     print()
 
-    files_to_process = build_files_to_process(metadata, payload_dir, game_path)
+    variant = select_variant(metadata, preset=os.environ.get('IFMH_TEXT_VARIANT'))
+    if variant != 'official':
+        print()
+        print("文本版本：%s" % VARIANT_LABELS.get(variant, variant))
+
+    files_to_process = build_files_to_process(metadata, payload_dir, game_path, variant=variant)
 
     print("检查补丁文件...")
     for file_info in files_to_process:
