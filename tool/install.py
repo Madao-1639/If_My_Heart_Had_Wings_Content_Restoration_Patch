@@ -428,6 +428,28 @@ def select_variant(metadata, preset=None):
     return 'official'
 
 
+def find_payload_dir():
+    """定位 `payload/`（含 METADATA.json 的那个）。
+
+    顺序：exe 同级 → exe 同级 `_internal/`（PyInstaller 6 onedir）→
+    `sys._MEIPASS`（旧版单文件安装器）→ 源码树的 `payload/`。
+    返回 None 表示找不到，由调用方报错。
+    """
+    candidates = []
+    if getattr(sys, 'frozen', False):
+        exe_dir = Path(sys.executable).resolve().parent
+        candidates += [exe_dir / "payload", exe_dir / "_internal" / "payload"]
+        meipass = getattr(sys, "_MEIPASS", None)
+        if meipass:
+            candidates.append(Path(meipass) / "payload")
+    else:
+        candidates.append(Path(__file__).resolve().parent.parent / "payload")
+    for c in candidates:
+        if (c / "METADATA.json").exists():
+            return c
+    return candidates[0] if candidates else None
+
+
 def build_files_to_process(metadata, payload_dir, game_path, variant='official'):
     """METADATA → 待处理清单（name / game_path / patch_path / output_path / kind）。
 
@@ -469,6 +491,70 @@ def build_files_to_process(metadata, payload_dir, game_path, variant='official')
     return files_to_process
 
 
+def verify_installed(metadata, files_to_process, game_path):
+    """按**实际安装清单**逐条校验，返回是否全部一致。
+
+    同一目标可能有多条交付条目（官方版 + 可选变体）：以清单里**最后一条**为准——那才是
+    真正写进去的那一版；变体未选中时清单里本来就没有它。因此不能直接遍历 METADATA，
+    否则会拿官中哈希去比已被覆盖成羽翼版的文件，并把变体键当成字面文件名。
+    """
+    all_verified = True
+
+    # 同一 output_path 只保留最后一条生效条目
+    effective = {}
+    for fi in files_to_process:
+        if entry_kind(metadata[fi['asset_name']]) == 'loose':
+            continue
+        effective[str(fi['output_path'])] = fi
+
+    # 裸文件不受变体影响，按 METADATA 逐条校验
+    for asset_name, asset_info in metadata.items():
+        if entry_kind(asset_info) != 'loose':
+            continue
+        for rel, expected_hash in sorted(asset_info['files'].items()):
+            installed_path = game_path / rel
+            if not installed_path.exists():
+                print(f"  [FAIL] {rel}: 文件不存在")
+                all_verified = False
+                continue
+            file_hash = file_sha256(installed_path)
+            if file_hash == expected_hash:
+                print(f"  [OK] {rel}")
+            else:
+                print(f"  [FAIL] {rel}: 哈希不匹配")
+                print(f"    预期: {expected_hash}")
+                print(f"    实际: {file_hash}")
+                all_verified = False
+
+    for path_str, fi in effective.items():
+        asset_name = fi['asset_name']
+        expected_hash = metadata[asset_name].get('checksum')
+        installed_path = Path(path_str)
+        label = path_str.replace('\\', '/')
+        if installed_path.parts:
+            try:
+                label = str(installed_path.relative_to(game_path)).replace('\\', '/')
+            except ValueError:
+                pass
+        variant = entry_variant(asset_name, metadata[asset_name])
+        if variant != 'official':
+            label = '%s（%s）' % (label, VARIANT_LABELS.get(variant, variant))
+
+        if not installed_path.exists():
+            print(f"  [FAIL] {label}: 文件不存在")
+            all_verified = False
+            continue
+        file_hash = file_sha256(installed_path)
+        if file_hash == expected_hash:
+            print(f"  [OK] {label}")
+        else:
+            print(f"  [FAIL] {label}: 哈希不匹配")
+            print(f"    预期: {expected_hash}")
+            print(f"    实际: {file_hash}")
+            all_verified = False
+    return all_verified
+
+
 def install():
     """执行安装"""
 
@@ -485,16 +571,12 @@ def install():
     print("=" * 60)
     print()
 
-    if getattr(sys, 'frozen', False):
-        base_dir = Path(sys._MEIPASS)
-    else:
-        base_dir = Path(__file__).parent.parent
-    payload_dir = base_dir / "payload"
+    payload_dir = find_payload_dir()
 
-    if not payload_dir.exists():
-        print(f"错误：找不到 payload 目录")
-        print(f"Error: payload directory not found")
-        print(f"预期位置：{payload_dir}")
+    if payload_dir is None:
+        print("错误：找不到 payload 目录 / payload directory not found")
+        print("请把 exe 与 payload 目录放在同一层后重试")
+        print("Keep the exe and the payload directory side by side, then retry.")
         return False
 
     metadata_path = payload_dir / "METADATA.json"
@@ -579,41 +661,7 @@ def install():
 
         print("验证安装文件...")
 
-        all_verified = True
-        for asset_name, asset_info in metadata.items():
-            if entry_kind(asset_info) == 'loose':
-                for rel, expected_hash in sorted(asset_info['files'].items()):
-                    installed_path = game_path / rel
-                    if not installed_path.exists():
-                        print(f"  [FAIL] {rel}: 文件不存在")
-                        all_verified = False
-                        continue
-                    file_hash = file_sha256(installed_path)
-                    if file_hash == expected_hash:
-                        print(f"  [OK] {rel}")
-                    else:
-                        print(f"  [FAIL] {rel}: 哈希不匹配")
-                        print(f"    预期: {expected_hash}")
-                        print(f"    实际: {file_hash}")
-                        all_verified = False
-                continue
-
-            expected_hash = asset_info.get('checksum')
-            installed_path = game_path / asset_name
-
-            if not installed_path.exists():
-                print(f"  [FAIL] {asset_name}: 文件不存在")
-                all_verified = False
-                continue
-
-            file_hash = file_sha256(installed_path)
-            if file_hash == expected_hash:
-                print(f"  [OK] {asset_name}")
-            else:
-                print(f"  [FAIL] {asset_name}: 哈希不匹配")
-                print(f"    预期: {expected_hash}")
-                print(f"    实际: {file_hash}")
-                all_verified = False
+        all_verified = verify_installed(metadata, files_to_process, game_path)
 
         if not all_verified:
             print()

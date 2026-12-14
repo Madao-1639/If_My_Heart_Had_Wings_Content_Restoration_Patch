@@ -12,6 +12,8 @@
 6  可复现性          ：当前 asset 哈希 == payload/METADATA.json 的 checksum/files
 7  实机测试          ：人工（打印清单，不自动）
 8  交付项完整性      ：L4 自有交付逐名断言 + GRAPHIC 含 33 张 SL .pna + A-1 lng 槽位
+6b 安装器自检        ：`payload/METADATA.json` ↔ `payload/` ↔ 安装期校验逻辑三者自洽；
+                      逐变体铺「安装后的样子」再跑 `verify_installed()`（不碰游戏目录）
 13 羽翼文本变体      ：可选交付；未构建即跳过，构建了则跑 15 项闸并与官方版逐成员比
                       （**非阻断**：该变体不能发布时官方版照发，见 generate_payload）
 
@@ -298,6 +300,24 @@ def main():
               if cur != expected else '')
     else:
         check('6 交付表存在', False, 'payload/METADATA.json 缺失（先跑步 5）')
+
+    # ── 6b. 安装器自检（清单↔文件↔校验逻辑；逐变体）──
+    try:
+        import importlib.util
+        _spec = importlib.util.spec_from_file_location(
+            'installer_selftest', os.path.join(ROOT, 'script', 'checks', 'installer_selftest.py'))
+        _st = importlib.util.module_from_spec(_spec)
+        _spec.loader.exec_module(_st)
+        import contextlib as _ctx
+        import io as _io
+        _buf = _io.StringIO()
+        with _ctx.redirect_stdout(_buf):
+            _rc = _st.main()
+        _bad = [l for l in _buf.getvalue().splitlines() if l.startswith('[FAIL]')]
+        check('6b 安装器自检：清单 ↔ payload ↔ 安装期校验（逐变体）', _rc == 0,
+              '' if _rc == 0 else ' '.join(_bad[:3]))
+    except Exception as ex:                   # noqa: BLE001 —— 闸自身失败也必须报
+        check('6b 安装器自检可运行', False, str(ex))
 
     # ── 8. 交付项完整性 ──
     sys.path.insert(0, os.path.join(ROOT, 'script', 'build'))
