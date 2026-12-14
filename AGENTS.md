@@ -25,6 +25,19 @@
 - 原版发行版素材：见 `doc/restoration-targets.md` 中记录的路径
 - 第三方补丁参考：见 `doc/restoration-targets.md`
 
+## 文本变体（可选交付）
+
+除官方中文版外，本补丁还交付一个**可选的羽翼汉化组译文变体**，安装时勾选：
+
+- 产物：`asset/zh-CN/Rio.arc`（官方中文，默认）/ `asset/zh-CN/Rio.arc.fan`（羽翼译文）
+- 构建：`script/build/build_patch.py` 阶段 A 产出官方版，阶段 B（`script/build/build_zh_fan.py`）只读阶段 A 产物派生羽翼版；
+  构建时断言**两版差异只出现在 `.lng` 成员**
+- 打包：`script/generate_payload.py` 多出一条 `zh-CN/Rio.arc#fan`（`optional` + `variant` + `target`）
+- 安装：`tool/install.py` 按变体过滤交付清单；变体条目排在默认条目之后，先写官方版再覆盖成羽翼版
+- 源码：`tool/zhslots.py`（槽位计划）、`tool/zhplanmap.py`（计划派生映射）；工单与合并脚本在 `script/zh/`；
+  体检与闸在 `script/checks/zh_*.py`；6 张裁定表在 `resource/zh_align/`（[resource/README.md](resource/README.md)）；对齐口径与注音层在 [doc/script-text-extraction.md](doc/script-text-extraction.md) §6，验收在 [doc/acceptance-criteria.md](doc/acceptance-criteria.md)「羽翼文本变体」
+- **文本层闸门失败只阻断羽翼变体，不阻断官方版发布**
+
 ## 工程约定
 
 ### 1. 文档同步要求
@@ -40,6 +53,9 @@
 | 还原范围、目标与判定标准 | `doc/restoration-targets.md` |
 | 还原技术方案、调用链、流水线、交付打包与安装 | `doc/restoration-route.md`（交付打包安装另同步本文 §3「测试与发布流程」） |
 | 脚本文本提取与语料流水线 | `doc/script-text-extraction.md` |
+| 羽翼文本变体：产物侧对齐、拆格/注音层、工单流程 | `doc/script-text-extraction.md` §4.1–§4.2、§6 |
+| 羽翼文本变体的裁定表结构与生产者/消费方 | `resource/README.md`「`resource/zh_align/`」 |
+| 羽翼文本变体的验收闸与读数 | `doc/acceptance-criteria.md`「羽翼文本变体」 |
 | 全量逐行通读的评审判据 | `doc/sem-review-protocol.md` |
 | 验收标准 | `doc/acceptance-criteria.md` |
 | 后日谈机制或改动点 | `doc/afterstory-mechanics.md` |
@@ -140,7 +156,7 @@
 - [doc/pna-resources.md](doc/pna-resources.md) - PNA 图层资源与命名规则
 - [doc/restoration-targets.md](doc/restoration-targets.md) - 还原目标、范围分层、判定标准与工作范围
 - [doc/restoration-route.md](doc/restoration-route.md) - 还原路线、差分标准、流水线与验收
-- [doc/script-text-extraction.md](doc/script-text-extraction.md) - 脚本文本提取与民汉译文匹配
+- [doc/script-text-extraction.md](doc/script-text-extraction.md) - 脚本文本提取、民汉匹配，以及产物侧槽位对齐与注音层
 - [doc/sem-review-protocol.md](doc/sem-review-protocol.md) - 全量逐行通读的评审判据与交付格式
 - [doc/lessons-learned.md](doc/lessons-learned.md) - 问题记录
-- [doc/acceptance-criteria.md](doc/acceptance-criteria.md) - 验收标准
+- [doc/acceptance-criteria.md](doc/acceptance-criteria.md) - 验收标准（含羽翼文本变体的 15 项闸与读数）

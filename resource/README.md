@@ -95,6 +95,24 @@
 
 **生产者**：`script/corpus/build_fan_translations.py`（脚本 JSON 与 `manifest.json`）、`script/build/build_nametable.py`（`NameTable.json`）。**消费方**：`tool/fancn.py`（装载与复检的统一读取口）、只读复检、`script/build/build_restore_plan.py`（插入行取中文文本）、`script/build/build_l4.py` 与 `script/build/convert_sl_ws2.py`（`SL_*` 的装载形态与译名合并）。
 
+## resource/zh_align/ —— 羽翼文本变体的槽位裁定表
+
+**生产者**：`script/zh/make_work.py` 出工单 → 并发读稿 → `script/zh/validate_work.py` 校验 → `script/zh/merge_verdicts.py` 合并。
+**消费方**：`tool/zhslots.py`（构建 `script/build/build_zh_fan.py` 与体检 `script/checks/zh_*.py`）。
+**六张表都是语义裁定的唯一副本，不可由脚本重算**；缺项时构建直接拒绝，不静默写出可疑产物。判定链与口径见 [doc/script-text-extraction.md](../doc/script-text-extraction.md) §6。
+
+| 表 | 结构 | 作用 |
+|---|---|---|
+| `ambiguous.json` | `{脚本: [{orig, steam, pairs, merged, note}]}` | 承载图 `ambiguous` 块的逐块裁定：`pairs` 为 `{Steam 槽位: 原版行 或 null}`；块内行号必须单调 |
+| `tail.json` | `{脚本: {Steam 槽位: 原版行 或 null}}` | 承载图不覆盖的脚本尾部槽位（菜单标签、尾行） |
+| `slot_overrides.json` | `{脚本: {Steam 槽位: 原版行 或 null}}` | 最高优先级的边界覆盖：承载图锚点与 `restore_plan` 插入点冲突时，紧挨插入点的槽位不能再取那一行 |
+| `polish.json` | `{脚本: {产物 final: 新文本}}` | 「无原版对应行」槽位的润色（修硬伤 + 译名对齐羽翼）；**累积表**，人工可续写 |
+| `split_pairs.json` | `{脚本: {产物 final: 新文本}}` | 拆格切分：一句被 Steam 拆两格时把羽翼原文切开。切分后必有一格引号不配对，进不了 `fan_cn`，故留此层 |
+| `annotations.json` | `{脚本: {产物 final: 带注音文本}}` | 注音挂载点（`{基词:读音}`）。`textfix.normalize()` 会剥注音，故留此层；只许加标记不许改字 |
+| `annotations_inventory.json` | `[{script, final, was, now, base, text}]` | **审计记录**（构建不读）：逐行记「基线注音几个片段、现挂几个」，含声明不挂的行 |
+
+**闸**：`script/checks/zh_gate.py` 的 V-1~V-15（逐槽重算、重复消费、拆格/注音形态、残留译名）。V-12 要求拆格层条目**全部命中**，V-15 要求注音层剥标记后与本层逐字相同。
+
 ## resource/carrier_map.json —— 承载图
 
 **表结构**：顶层 `{脚本名: 记录}`，记录为
