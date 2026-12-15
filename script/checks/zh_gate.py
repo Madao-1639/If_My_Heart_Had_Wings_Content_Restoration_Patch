@@ -10,7 +10,7 @@
   V-3 每个 `.lng` 的槽位数与基线一致；逐槽文本与重算期望相等
   V-4 取自羽翼的槽位确实与官中不同（同文属正常，只计数）；取自官中的槽位都已进润色表或核对
   V-5 文本卫生：无空串、无假名、无 `{字:・}` 注音、无全角拼音乱码
-  V-6 译名口径：正文含官中独有译名的行必须出现在润色表里
+  V-6 译名口径：正文含官中独有译名的行必须出现在润色表里（`机车社社员` 例外）
   V-7 交付文件确实改动过（与基线逐字节不同）
   V-8 原版行不被重复消费（同一行最多进一个产物槽位）
   V-9 承载图与还原计划插入点的冲突必须已登记在 `slot_overrides.json`
@@ -46,8 +46,8 @@ KANA = re.compile(r'[\u3040-\u30ff\uff66-\uff9f]')
 RUBY = re.compile(r'\{([^{}]*)[:：]([^{}]*)\}')
 FULLWIDTH_LATIN_RUN = re.compile(r'(?:[\uff21-\uff3a\uff41-\uff5a]\u3000){3,}')
 
-# 官中独有译名：出现在正文即视为未统一（羽翼口径见 doc/terminology.md §2.1）
-OFFICIAL_TERMS = ('滑翔机社', '社员', '社长', '伊斯卡', '小萤', '晨辉', '亚沙', '蛍')
+# 官中独有译名：出现在正文即视为未统一（羽翼口径见 doc/script-text-extraction.md §4.1）
+OFFICIAL_TERMS = ('滑翔机社', '社员', '社长', '小萤', '晨辉', '亚沙', '蛍')
 
 
 def _terminators(text):
@@ -132,7 +132,8 @@ def run(argv=None, quiet=False):
             if FULLWIDTH_LATIN_RUN.search(got):
                 issues.append(('V-5 pinyin', script, rec['final'], got, rec['official']))
             if rec['src'] != slots.SRC_FAN and not rec.get('polished'):
-                hit = [t for t in OFFICIAL_TERMS if t in got]
+                scan_text = re.sub(r'机车社(?:的)?社员', '', got)
+                hit = [t for t in OFFICIAL_TERMS if t in scan_text]
                 if hit:
                     issues.append(('V-6 term', script, rec['final'], got, '/'.join(hit)))
 

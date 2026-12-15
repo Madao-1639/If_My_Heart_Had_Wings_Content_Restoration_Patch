@@ -104,7 +104,7 @@ payload/  (增量，发布用) → 安装器
 - **必须回写文件内跳转**：插入会平移其后所有字节，而 `06 <u32>` 等记的是**文件内绝对偏移**，不回写会让选项/双出口**跳错**。
 - **必须同步重写末尾 8 字节尾表**：任何改变 `0x14`/`0x0f` 条数的改写（插入、删格、拆格、换脚本）都要重写它（明文、`encode()` 之后），否则引擎加载时给「已读消息位图」分配的容量小于真实消息数 ⇒ 写位越界 ⇒ 概率性 `0xc0000374` 闪退（机制、实机指纹与判据见 [file-formats.md](file-formats.md)「文件末尾 8 字节」）。落地与闸：`tool/ws2.py` 尾表工具 ＋ `tool/writer.py::rebuild_host()` 写盘后调用 ＋ `script/checks/ws2_tail_check.py` 与 `script/final_verification.py` 第 9 项。
 - **`.lng` 按播放序对位，且一律在写盘时现做**：宿主就地插入会使其后所有台词槽位平移，`zh-CN/Rio.arc` 的宿主 `.lng` 须按**新槽位序**重排——保留格取官方 `.lng` 原条目、插入格取民汉条目（`resource/fan_cn/`，按**原版 idx**）。U-10 的 20 个条目数与台词数不齐的成员必须先对账；**预检**：无官方 `.lng` 的共享脚本不得进入宿主名单。
-- **派生形态不留档**：`.lng`（含 A-1 那 5 个整脚本的 `.lng`，按原版 idx 1:1 现做）与合并后的 `NameTable.txt` 都是**装载形态**，写盘时从主产物现做并封进归档；`resource/` 只存主产物与输入，存副本会与主产物分波重建而静默落后。名牌表合并走唯一出口 `script/build/build_nametable.py`（官方 94 键保序在前 + `resource/fan_cn/NameTable.json` 的日文键追加，读取时把组合名中点 `·`→`・` 归一）。
+- **派生形态不留档**：`.lng`（含 A-1 那 5 个整脚本的 `.lng`，按原版 idx 1:1 现做）与合并后的 `NameTable.txt` 都是**装载形态**，写盘时从主产物现做并封进归档；`resource/` 只存主产物与输入，存副本会与主产物分波重建而静默落后。名牌表合并走唯一出口 `script/build/build_nametable.py`（官方 94 键保序在前 + `resource/fan_cn/NameTable.json` 的日文键追加，读取时把组合名中点 `·`→`・` 归一；合并后套 `tool/textfix.py::NAME_FIX` 覆盖显示名，含官方英文键）。
 - **指令排布照抄 Steam**：相邻 `15`（设名）**不折叠**；`drop` 删**整格**（`14` + 设名 `15` + 清框 `15`），带「不改动任何存活格名字框」的守卫。
 - **名字框是"继承"语义**：插入段发完必须**恢复现场**（重发进入时那条名字框），否则紧随的原始格会张冠李戴。
 - **逐槽核"该槽有没有处置"，漏一格即中止**（不静默产出空条目）。
@@ -130,7 +130,7 @@ L4 的改动**全部属步骤 4（写盘）**；步骤 3 的「插入计划」�
 | G7    | `PVOICE.arc`／`PCHIP.arc`（裸归档，放游戏根目录）     | `script/build/build_l4.py`                              | 原版根目录裸归档                                                      | 整档复制，成员数与字节数核对（1253 ＋ 234 成员）                                                     |
 | G8    | `SE.arc` +3                       | `script/build/build_l4.py`                              | 原版 `PSE.arc`                                                  | 逐名断言「原版有、Steam 无」（`T_se91.ogg`／`pw129_4.ogg`／`se43b.ogg`）                                                  |
 | G9    | `GRAPHIC.arc`（**L4 不写盘**）         | `script/build/build_l4.py --verify <产物目录或 GRAPHIC.arc>` | 产物 `GRAPHIC.arc` ＋ 原版／`backup/` 基线                            | 逐名断言 33 名在位 ＋ 名单未漂移（原版有、Steam 基线无）                                 |
-| G10   | `zh-CN/Rio.arc` → `NameTable.txt` | `script/build/build_nametable.py`                       | `backup/zh-CN/Rio.arc` 官方表 + `resource/fan_cn/NameTable.json` | 官方条目保序且值不被改写；`SL_*` 用到的 8 个日文名牌键逐一在表                               |
+| G10   | `zh-CN/Rio.arc` → `NameTable.txt` | `script/build/build_nametable.py`                       | `backup/zh-CN/Rio.arc` 官方表 + `resource/fan_cn/NameTable.json` | 官方 94 键保序，值按 `NAME_FIX` 覆盖（含官方英文键）；`SL_*` 用到的 8 个日文名牌键逐一在表                               |
 
 #### G6 的字节级实现（路线 A2：只注入 `flag 126` 分支，不含 `bgm` 子块）
 

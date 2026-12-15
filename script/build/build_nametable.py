@@ -14,7 +14,8 @@
 译文构建产物，日文说话名 → 中文译名，读取时把组合名分隔符 `·`(U+00B7) 归一为
 官方值域使用的 `・`(U+30FB)）。这张 JSON 是补充条目的唯一来源；要改某个显示名，
 入口是机械层的 `tool/textfix.py` `NAME_FIX` 显式条目（重建后落进 JSON）。
-合并规则：同键覆盖（可修正官方译名）、新键追加在表尾。
+合并规则：同键覆盖（可修正官方译名）、新键追加在表尾；最后套 `tool/textfix.py::NAME_FIX`
+的显式显示名（含官方英文键的人名/称谓覆盖），与羽翼正文口径一致。
 产出供 `script/build/build_l4.py`（G10）与本体线的 zh-CN 构建共同消费。
 
 幂等：官方表读取自只读 `backup/`，合并为纯函数，重复运行结果逐字节一致。
@@ -28,6 +29,7 @@ BASE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE))
 
 from tool import arcbuild  # noqa: E402
+from tool import textfix  # noqa: E402
 
 OFFICIAL_ARC = BASE / 'backup' / 'zh-CN' / 'Rio.arc'
 OFFICIAL_MEMBER = 'NameTable.txt'
@@ -79,13 +81,21 @@ def serialize(entries):
     return text.encode('utf-16-le')
 
 
+def apply_name_fix(entries):
+    """按 `tool.textfix.NAME_FIX` 覆盖显示名（键必须已在表中，否则断言失败）。"""
+    keys = {k for k, _ in entries}
+    missing = sorted(k for k in textfix.NAME_FIX if k not in keys)
+    assert not missing, 'NAME_FIX keys not present in NameTable: %r' % missing
+    return [(k, textfix.NAME_FIX.get(k, v)) for k, v in entries]
+
+
 def build(official_arc=OFFICIAL_ARC, fan_table=FAN_TABLE):
     member = [(n, d) for n, d in arcbuild.read_raw(official_arc)
               if n.decode('utf-16-le') == OFFICIAL_MEMBER]
     assert len(member) == 1, 'NameTable.txt not found in %s' % official_arc
     official = parse_nametable(member[0][1])
     overrides = parse_fan_table(fan_table)
-    merged = merge(official, overrides)
+    merged = apply_name_fix(merge(official, overrides))
     return serialize(merged), official, overrides
 
 

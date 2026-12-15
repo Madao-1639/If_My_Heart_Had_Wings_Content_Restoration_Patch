@@ -93,7 +93,7 @@
 | `scripts` | dict | 逐脚本计数项 `{size, n_dlg, n_menu, n_flag, n_ctrl, n_name_row, n_unique_name, terminator_aligned, bracket_balanced, soft_break_diff, src}` |
 | `acceptance` | dict | 验收项：与旧提取的条目数对照、门禁清单 |
 
-**生产者**：`script/corpus/build_fan_translations.py`（脚本 JSON 与 `manifest.json`）、`script/build/build_nametable.py`（`NameTable.json`）。**消费方**：`tool/fancn.py`（装载与复检的统一读取口）、只读复检、`script/build/build_restore_plan.py`（插入行取中文文本）、`script/build/build_l4.py` 与 `script/build/convert_sl_ws2.py`（`SL_*` 的装载形态与译名合并）。
+**生产者**：`script/corpus/build_fan_translations.py`（脚本 JSON、`NameTable.json` 与 `manifest.json`）；`script/build/build_nametable.py` 读取 `NameTable.json` 并在合并时套 `NAME_FIX` 覆盖（含官方英文键）。**消费方**：`tool/fancn.py`（装载与复检的统一读取口）、只读复检、`script/build/build_restore_plan.py`（插入行取中文文本）、`script/build/build_l4.py`（`SL_*` 的装载形态与译名合并）。
 
 ## resource/zh_align/ —— 羽翼文本变体的槽位裁定表
 

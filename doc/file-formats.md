@@ -197,8 +197,8 @@ bytes               串体，按序紧排，无填充
 
 `zh-CN/Rio.arc` 内含 `NameTable.txt`（UTF-16LE 无 BOM，`\r\n` 行尾，每行 `名字串\t中文译名`）。引擎显示说话人名牌（WS2 `0x15` 指令的操作数字符串，如 `%LCKotori`）时按**整串精确匹配**查表，查不到原样显示。官方表只覆盖英文底本的名字键；还原脚本（日文底本）的名牌串（`%LC小鳥` 等）需补键，否则名牌裸显日文。正文 `0x14` 文本**不含**内联名字（名字只经 `0x15` 名牌），故补键即全覆盖。
 
-- 补充条目来源（唯一）：`resource/fan_cn/NameTable.json`（L2 的译文构建产物，日文说话名 → 中文译名；构建器读取时把组合名中点 `·`(U+00B7) 归一为官方值域用字 `・`(U+30FB)，只动值不动键，故归一不产生新键）。要改某个显示名，入口是机械层 `tool/textfix.py` 的 `NAME_FIX` 显式条目，重建后落进这张 JSON。日文键的覆盖量、与官方英文表的逐名对账见 [script-text-extraction.md](script-text-extraction.md) §5.1
-- 合并规则与消费方：`script/build/build_nametable.py`（官方保序在前 ⇒ 同键覆盖 ⇒ 新键追加表尾；L4 由 `build_l4.py` G10 消费并断言 `SL_*` 用到的名牌键在表内，本体线在构建 `zh-CN/Rio.arc` 处接入同一构建器）
+- 补充条目来源（唯一）：`resource/fan_cn/NameTable.json`（L2 的译文构建产物，日文说话名 → 中文译名；构建器读取时把组合名中点 `·`(U+00B7) 归一为官方值域用字 `・`(U+30FB)，只动值不动键，故归一不产生新键）。要改某个显示名，入口是机械层 `tool/textfix.py` 的 `NAME_FIX` 显式条目：日文键重建后落进这张 JSON，官方英文键在 `build_nametable.py` 合并时按同表覆盖（不写回 JSON）。日文键的覆盖量、与官方英文表的逐名对账见 [script-text-extraction.md](script-text-extraction.md) §5.1
+- 合并规则与消费方：`script/build/build_nametable.py`（官方保序在前 ⇒ 同键覆盖 ⇒ 新键追加表尾 ⇒ 套 `NAME_FIX`；L4 由 `build_l4.py` G10 消费并断言 `SL_*` 用到的名牌键在表内，本体线在构建 `zh-CN/Rio.arc` 处接入同一构建器）
 
 
 ### 成就注入机制 ✅ 已完全确认（脚本层 + 引擎层）
