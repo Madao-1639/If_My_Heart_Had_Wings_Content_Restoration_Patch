@@ -30,11 +30,13 @@ from tool import arcbuild, ws2, lng, ws2dis  # noqa: E402
 from tool import writer  # noqa: E402
 from tool import paths  # noqa: E402
 from tool import cgunlock  # noqa: E402
-from tool.ws2conv import load_orig_formats, convert_script, insert_head_clear  # noqa: E402
+from tool.ws2conv import (load_orig_formats, convert_script, insert_head_clear,  # noqa: E402
+                          insert_batch_clear, verify_batch_clear)
 
 ASSET = os.path.join(ROOT, 'asset')
 L4_TREE = os.path.join(ROOT, 'tmp', '_l4', 'asset')
 PLAN = os.path.join(ROOT, 'resource', 'restore_plan.json')
+BUGFIXES = os.path.join(ROOT, 'resource', 'script_bugfixes.json')
 STEAM = paths.STEAM
 ORIG = None
 
@@ -198,10 +200,39 @@ def main():
     if 'start.ws2' in l4_rio:
         rio['start.ws2'] = l4_rio['start.ws2']          # G4（SetFlag 1000=1）
         report.append('Rio start.ws2 <- L4 (G4)')
+    # 官方脚本漏清修复（`resource/script_bugfixes.json`）：原版与 Steam 共有的高槽位
+    # 遮挡缺陷（漏写 `0x37`），按锚点在目标 `0x64`…`0x65` 批次尾前补清并重定基。
+    bugfix_list = json.load(open(BUGFIXES, encoding='utf-8')).get('fixes', []) \
+        if os.path.exists(BUGFIXES) else []
+    for fx in bugfix_list:
+        assert fx.get('action') == 'insert_clear', '不支持的 bugfix 动作: %r' % (fx,)
+        name = fx['script'] + '.ws2'
+        dec = ws2.decode(rio[name])
+        dec2, n_rb, applied = insert_batch_clear(
+            dec, int(fx['row']), int(fx['batch_idx']), fx['chan'],
+            expect_displays=fx.get('expect_displays'))
+        assert applied, '%s r%s b%s: 预期插入 %s 但已存在（请核对表）' % (
+            fx['script'], fx['row'], fx['batch_idx'], fx['chan'])
+        rio[name] = ws2.encode(dec2)
+        report.append('Rio script-bugfix %s r%d b%d: +37 %s (rebased %d)'
+                      % (fx['script'], int(fx['row']), int(fx['batch_idx']), fx['chan'], n_rb))
     out = os.path.join(ASSET, 'Rio.arc')
     arcbuild.write_arc([(k.encode('utf-16le'), v) for k, v in rio.items()], out)
     arcbuild.verify(out, expect_count=len(rio))
     report.append('Rio.arc: %d members' % len(rio))
+
+    # 回读校验：官方脚本漏清修复必须逐条落到产物
+    if bugfix_list:
+        back = read_members(out)
+        for fx in bugfix_list:
+            dec2 = ws2.decode(back[fx['script'] + '.ws2'])
+            assert verify_batch_clear(
+                dec2, int(fx['row']), int(fx['batch_idx']), fx['chan'],
+                expect_displays=fx.get('expect_displays')), \
+                '%s r%s b%s: script-bugfix 回读未命中 37 %s' % (
+                    fx['script'], fx['row'], fx['batch_idx'], fx['chan'])
+            report.append('回读 script-bugfix %s r%d b%d: 37 %s OK'
+                          % (fx['script'], int(fx['row']), int(fx['batch_idx']), fx['chan']))
 
     # 回读校验：顶包调用点改写必须落到产物（route §4 写盘器硬要求）
     if plan.get('reuse_rewrites'):

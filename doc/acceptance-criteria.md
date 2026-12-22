@@ -67,6 +67,7 @@
 - [ ] `B`/`S` 是同一张图的两个分辨率变体 ⇒ 处置按帧**成组**（同覆盖或同不动），不得只换一半；该帧只有单一分辨率形态时按判定表 `pair` 为空处置单个名字
 - [ ] 涉及 PNA 图层替换的操作，已确认 layer_id 对应关系没有因为图层数量变化而错位；**同名 `.pna` 整名覆盖前已确认两侧图层数与层序等价**，不等价者**不得覆盖**，判为**不动**并单独人工裁定补法（没有改名隔离这条退路，见 [resource-naming.md](resource-naming.md) §3）
 - [ ] **演出同步（保留槽演出：删多余 / 换回原版行）逐条落地且批次时序一致**：判定表 `resource/perf_sync_map.json` 的 `action=drop`／`replace` 子集逐条进入 `plan.perf_sync` 并由写盘器按 `64 ... 65` 视觉批次就地处理（**名单条数＝落地条数**，`script/final_verification.py` 第 4b 项；**补入指令数＝期望值**由计划器与写盘器共用 `tool/perfsync.py::plan_slot_perf_sync()` 断言），`keep` 动作由 `resource/perf_sync_manual.json` 的 `keeps` 驱动；`replace` 照抄**原版资源名** ⇒ 对应原版素材必须已补入产物归档（第 4 项「资源引用全部可解析」覆盖）。闸 `script/checks/perf_sync_check.py` 在**内容层被还原动过的宿主**上除逐槽对账**「通道→图名」**（多出＝残留／缺少＝缺口，`ev`／CG 交 `cg_seq_check.py`）外，还对全部 `perf_sync` 槽执行三项 HARD 校验：① 产物前缀严格通过 `64 ... 65` 视觉批次文法（无悬空 `64`/`65`/`66` 或批外视觉指令）；② `replace` 槽的转场与显隐投影（`33/34/35/37` ＋ `64/65/66`）与原版对齐行一致；③ 每次 `0x65` 转场处的遮罩、类型、时长与 `st*/bg*` 画面快照与原版逐阶段一致。方针与口径见 [restoration-route.md](restoration-route.md) §4、§6 V-10 与 §7 V-11。**残余必须逐条归因**：`ev`（CG）／已定案的声明内偏差（`no_counterpart`／`false_anchor`，记在 `resource/align_fixes.json`／`carrier_quirks.json`）／仍未定案（须列出）
+- [ ] **官方脚本漏清修复逐条落地**：`resource/script_bugfixes.json` 登记的原版/Steam 共有漏清缺陷由 `tool/ws2conv.py::insert_batch_clear()` 在锚点批次尾前补插 `0x37 <chan>\0` 并重定基，`script/final_verification.py` 第 4d 项逐条断言锚点与清屏指令均落盘、且 `0x14` 条数与尾表不变（见 [restoration-route.md](restoration-route.md) §7 V-14）
 
 ## 改动面收敛
 

@@ -1,0 +1,45 @@
+{
+ "meta": {
+  "purpose": "原版与 Steam 官方脚本共有的明确演出缺陷修复（漏写 `0x37` 清屏导致高槽位不透明纯色图遮挡下层已加载演出）。仅收经反汇编、全库普查与实机确认的条目。",
+  "producer": "人工（反汇编 + 全库不透明遮挡普查 + 实机确认）",
+  "consumer": "tool/ws2conv.py::insert_batch_clear() → script/build/build_patch.py（写盘应用）；script/final_verification.py 第 4d/5 项（名单＝落地断言与白名单）；script/checks/perf_sync_check.py（对账豁免）。",
+  "invariant": "每条只向目标 `0x64`…`0x65` 批次尾前插入 1 条 `0x37 <chan>\\0`，不改变 `0x14`/`0x0f` 槽数、不触碰 `.lng` 与成就钩子、全脚本绝对偏移重定基。"
+ },
+ "fixes": [
+  {
+   "script": "KOT_002",
+   "row": 744,
+   "batch_idx": 1,
+   "action": "insert_clear",
+   "chan": "st03",
+   "expect_displays": [
+    ["bg01", "BG02_01B.PNG"],
+    ["st02", "EST_1000.PNG"]
+   ],
+   "reason": "Batch 0 在 `st03` 绑定全不透明白图 `BG00_02S.PNG` 后，Batch 1 在底层加载 Sepia 回忆背景 `BG02_01B.PNG`(pass=4)、小鸟立绘(pass=4)与回忆白边 `EST_1000.PNG` 时漏写 `0x37 st03`（对照 `KOT_002` r745/r872 与 `CO2_002` r206），导致整句被白幕遮挡。"
+  },
+  {
+   "script": "KOT_002",
+   "row": 760,
+   "batch_idx": 1,
+   "action": "insert_clear",
+   "chan": "st04",
+   "expect_displays": [
+    ["bg01", "BG19_01B.PNG"],
+    ["st01", "CUTIN_02_01.PNG"]
+   ],
+   "reason": "Batch 0 在 `st04` 绑定全不透明白图 `BG00_02S.PNG` 后，Batch 1 加载 `BG19_01B.PNG` + `CUTIN_02_01.PNG` 时漏写 `0x37 st04`，连带遮挡后续 Batch 2 白闪与 Batch 3 全库唯一的起飞草地动态影片 `EFMOVIE_08_04.DAT`（及行 761 延续），直到行 762 重绑 `st04` 才恢复。"
+  },
+  {
+   "script": "AGE_004",
+   "row": 118,
+   "batch_idx": 4,
+   "action": "insert_clear",
+   "chan": "st03",
+   "expect_displays": [
+    ["bg01", "BG13_01S.PNG"]
+   ],
+   "reason": "Batch 3 在 `st03` 绑定全不透明黑图 `BG00_01S.PNG` 后，Batch 4 以 `t=7` 1.5s 淡入早晨宿舍外观 `BG13_01S.PNG` 并配 `timer01` 1.0s 停顿，却把 `0x37 st03` 误写到 Batch 5，导致早晨切场画面被黑幕完全吞掉。"
+  }
+ ]
+}

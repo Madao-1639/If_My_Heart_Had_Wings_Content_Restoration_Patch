@@ -142,6 +142,12 @@ def main(argv=None):
     carrier = json.load(open(ROOT / 'resource' / 'carrier_map.json', encoding='utf-8'))
     pmap = json.load(open(ROOT / 'resource' / 'perf_sync_map.json', encoding='utf-8')) \
         if (ROOT / 'resource' / 'perf_sync_map.json').exists() else {'sites': []}
+    bf_path = ROOT / 'resource' / 'script_bugfixes.json'
+    bf_by_script = collections.defaultdict(list)
+    if bf_path.exists():
+        for fx in json.load(open(bf_path, encoding='utf-8')).get('fixes', []):
+            if fx.get('action') == 'insert_clear':
+                bf_by_script[fx['script']].append((int(fx['row']), fx['chan']))
 
     prod_rio = _members(os.path.join(args.product, 'Rio.arc'))
     orig_rio = _members(os.path.join(args.orig_dir, 'Rio.arc'))
@@ -223,6 +229,15 @@ def main(argv=None):
             for chan in (p_rows[i]['own'].get('display') or {}):
                 setter[chan] = i
             setter_hist.append(dict(setter))     # 该行当时的设值槽（回溯根槽用**当时**的，不是最终值）
+        # 官方脚本漏清修复豁免：对产物已补 `37 <chan>` 的脚本，记录 `(cell, chan)` 集合，
+        # 直至原版自身清掉或重绑 `<chan>` 为止，避免把有意修复的遮挡误报为 REVIEW missing。
+        bf_cleared = set()
+        for _r0, _ch in bf_by_script.get(script, ()):
+            for _j in range(_r0, len(p_rows)):
+                if _j > _r0 and (_ch in (p_rows[_j]['own'].get('display') or {})
+                                 or _ch in (p_rows[_j]['own'].get('clear') or ())):
+                    break
+                bf_cleared.add((_j, _ch))
         for i, (src, val) in enumerate(host['plan']['slot_sources']):
             if i >= len(p_rows):
                 break
@@ -235,6 +250,8 @@ def main(argv=None):
             # 槽归属：登记进 `cg_site_rewrites.json` 的槽整槽交 CG 线（`ev` 仍在本闸只读）
             _by_cg = perfsync.slot_owner(script, i) == 'cg'
             ex, miss = _image_diff(pe, oe, _by_cg)
+            if bf_cleared:
+                miss = [(img, c) for img, c in miss if (i, c) not in bf_cleared]
             hard_ex, soft_ex = [], []
             for img, c in ex:
                 # 分类：图名在原版全脚本都不存在（Steam 新增素材）或该图根槽在判定表内

@@ -28,7 +28,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
-from tool import arcbuild, ws2, ws2dis, lng  # noqa: E402
+from tool import arcbuild, ws2, ws2dis, ws2conv, lng  # noqa: E402
 from tool import paths  # noqa: E402
 
 ASSET = os.path.join(ROOT, 'asset')
@@ -222,6 +222,30 @@ def main():
     else:
         check('4c 接缝登记区块存在', False, 'resource/restore_plan.json 缺 seam')
 
+    # ── 4d. 官方脚本漏清修复（`resource/script_bugfixes.json`）逐条落地 ──
+    _bf_path = os.path.join(ROOT, 'resource', 'script_bugfixes.json')
+    _bf_list = json.load(open(_bf_path, encoding='utf-8')).get('fixes', []) \
+        if os.path.exists(_bf_path) else []
+    if _bf_list:
+        _bf_ok, _bf_bad = 0, []
+        for _fx in _bf_list:
+            _key = _fx['script'] + '.ws2'
+            if _key not in rio:
+                _bf_bad.append((_fx['script'], 'missing member'))
+                continue
+            try:
+                _hit = ws2conv.verify_batch_clear(
+                    ws2.decode(rio[_key]), int(_fx['row']), int(_fx['batch_idx']),
+                    _fx['chan'], expect_displays=_fx.get('expect_displays'))
+                if _hit:
+                    _bf_ok += 1
+                else:
+                    _bf_bad.append((_fx['script'], _fx['row'], _fx['chan'], 'missing clear'))
+            except AssertionError as _ex:
+                _bf_bad.append((_fx['script'], _fx['row'], str(_ex)))
+        check('4d 官方脚本漏清修复逐条落地（%d/%d）' % (_bf_ok, len(_bf_list)),
+              not _bf_bad and _bf_ok == len(_bf_list), repr(_bf_bad[:4]))
+
     # ── 5. 零破坏性（keep 成员与 backup 逐字节相等）──
     swapped = []
     for arch in SHIPPED_ARCHIVES:
@@ -248,6 +272,8 @@ def main():
             intended.add(s + '.ws2')
             intended.add(('zh-CN/Rio.arc', s + '.lng'))   # 宿主 .lng 按新槽位序重建
     intended.add(('zh-CN/Rio.arc', 'NameTable.txt'))      # G10 名牌表合并
+    for _fx in _bf_list:
+        intended.add(_fx['script'] + '.ws2')              # 官方脚本漏清修复名单内允许改动
     # 同名整名覆盖是方针（resource-naming.md §1–§3）：判定表 overwrite 子集逐名豁免；
     # 名单外一律不得替换（route §4 写盘器硬要求）。
     roster = set()

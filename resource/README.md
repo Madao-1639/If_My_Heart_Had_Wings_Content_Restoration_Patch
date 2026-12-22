@@ -304,6 +304,21 @@
 
 **生产者**：人工逐脚本余项裁定（`drops`／`keeps`／`replaces` 三类；条数与位点以表内 `sites` 为准）。**注意**：等长改名（`plan.reuse_rewrites`）要求两侧图名字节等长，不等长时只能走 `replaces`。
 
+## resource/script_bugfixes.json —— 官方脚本漏清修复表
+
+**定位**：记录原版与 Steam 官方脚本共有的明确高槽位遮挡缺陷（在 `st*` 槽位绑定不透明纯色图后，后续批次往底层加载新画面时漏写 `0x37 <chan>`，导致后续演出被完全遮挡）。不混入 `perf_sync_map.json` / `perf_sync_manual.json`（那两张表专管 Steam 相对原版的演出分歧）。
+
+**表结构**：顶层 `meta`、`fixes[]`：
+
+| 字段 | 类型 | 含义 |
+|---|---|---|
+| `script` / `row` / `batch_idx` | str / int / int | 脚本名；最终产物 `0x14` 行号（0 基）；该行前缀内目标 `0x64`…`0x65` 视觉批次序（0 基） |
+| `action` / `chan` | str / str | 当前为 `insert_clear`；须在该批次尾前补插 `0x37 <chan>\0` 的通道名 |
+| `expect_displays` | list[[slot, name]] | 该批次内必须存在的 `(通道, 图名)` 锚点（防行号漂移误插） |
+| `reason` | str | 反汇编、全库普查与实机依据 |
+
+**生产者**：人工（反汇编 + 全库不透明遮挡普查 + 实机确认）。**消费方**：`tool/ws2conv.py::insert_batch_clear()` / `verify_batch_clear()` → `script/build/build_patch.py`（在 `Rio.arc` 写盘前按表插清、重定基绝对偏移并回读校验）、`script/final_verification.py` 第 4d/5 项（名单＝落地断言与改动面豁免）、`script/checks/perf_sync_check.py`（跳过因修复产生的对原版 `missing` 误报）。
+
 ## resource/voice_conflict_map.json —— 语音同名冲突判定表
 
 **定位**：语音侧与 `censor_map.json` **同构**的入库判定表——写盘器覆盖语音成员的唯一依据。一行 = 一个两侧 `VOICE.arc` **大小写折叠同名、SHA256 不同**的 `.OGG` 成员。

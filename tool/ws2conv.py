@@ -386,3 +386,113 @@ def insert_head_clear(decoded, chans):
            sum(1 for _o, op, _s, _p in ws2dis.disassemble(decoded)[0] if op == 0x14), \
         'insert_head_clear: 0x14 条数变化（.lng 对位会错）'
     return new, rebased
+
+
+def _find_row_batches(insts, row):
+    """定位第 `row` 条 `0x14` 前缀区内的全部 `0x64`…`0x65` 视觉批次范围。
+
+    返回 `[(lo_idx, hi_idx), ...]`（均为 `insts` 列表下标）。不要求批内仅含 PNG/PNA
+    （兼容 `0x35`/`0x3a` 视频图层批次），但要求 `0x64`/`0x65` 严格配对。
+    """
+    r, start, end = 0, 0, None
+    for idx, (_off, op, _sz, _ops) in enumerate(insts):
+        if op == 0x14:
+            if r == row:
+                end = idx
+                break
+            r += 1
+            start = idx + 1
+    assert end is not None, 'row %d 超出脚本 0x14 范围（共 %d 行）' % (row, r)
+    batches, i = [], start
+    while i < end:
+        if insts[i][1] == 0x64:
+            j = i + 1
+            while j < end and insts[j][1] != 0x65:
+                assert insts[j][1] != 0x64, 'row %d: 嵌套 0x64 @%d' % (row, j)
+                j += 1
+            assert j < end and insts[j][1] == 0x65, 'row %d: 0x64 @%d 未闭合' % (row, i)
+            batches.append((i, j))
+            i = j + 1
+        else:
+            i += 1
+    return batches
+
+
+def verify_batch_clear(decoded, row, batch_idx, chan, expect_displays=None):
+    """核查目标行的第 `batch_idx` 个 `0x64`…`0x65` 批次已含 `0x37 <chan>\\0` 且锚点匹配。"""
+    insts, ok = ws2dis.disassemble(decoded)
+    assert ok, 'verify_batch_clear: 反汇编不自洽'
+    batches = _find_row_batches(insts, row)
+    assert 0 <= batch_idx < len(batches), \
+        'row %d: batch_idx %d 越界（共 %d 批）' % (row, batch_idx, len(batches))
+    lo, hi = batches[batch_idx]
+    displays, clears = set(), set()
+    for k in range(lo + 1, hi):
+        _off, op, _sz, ops = insts[k]
+        if op in (0x33, 0x34, 0x35):
+            parts = ops.split(b'\x00')
+            if len(parts) >= 2:
+                displays.add((parts[0].decode('cp932', 'replace'),
+                              parts[1].decode('cp932', 'replace').upper()))
+        elif op == CLEAR_OP:
+            clears.add(ops.split(b'\x00')[0].decode('cp932', 'replace'))
+    for slot, fname in (expect_displays or ()):
+        assert (slot, fname.upper()) in displays, \
+            'row %d batch %d: 缺锚点显示 (%s, %s)，实有 %r' % (
+                row, batch_idx, slot, fname, sorted(displays))
+    return chan in clears
+
+
+def insert_batch_clear(decoded, row, batch_idx, chan, expect_displays=None):
+    """在解码流第 `row` 行第 `batch_idx` 个 `0x64`…`0x65` 批次尾前插入 `0x37 <chan>\\0`。
+
+    幂等：该批次已含 `0x37 <chan>\\0` 时跳过并返回 `(decoded, 0, False)`。
+    插入后对全脚本所有非零 `REBASE_OPS` 偏移（`>= ins_off`）重定基并做回读自校验：
+      1. 反汇编自洽；2. 重定基目标落指令起点；3. 尾表与 `0x14` 条数不变；4. `verify_batch_clear` 通过。
+    返回 `(new_decoded, n_rebased, applied)`。
+    """
+    if verify_batch_clear(decoded, row, batch_idx, chan, expect_displays=expect_displays):
+        return decoded, 0, False
+    insts, _ok = ws2dis.disassemble(decoded)
+    orig_n14 = sum(1 for _o, op, _s, _p in insts if op == 0x14)
+    lo, hi = _find_row_batches(insts, row)[batch_idx]
+    # 插在紧邻 `0x65` 之前的批尾标记（`0x3e` / `0x66`）之前
+    pos_idx = hi
+    while pos_idx - 1 > lo and insts[pos_idx - 1][1] in (0x3e, 0x66):
+        pos_idx -= 1
+    ins_off = insts[pos_idx][0]
+    ins_bytes = bytes([CLEAR_OP]) + chan.encode('ascii') + b'\x00'
+    n = len(ins_bytes)
+    out = bytearray(decoded[:ins_off] + ins_bytes + decoded[ins_off:])
+    insts2, ok2 = ws2dis.disassemble(bytes(out))
+    assert ok2, 'insert_batch_clear: 插入后反汇编不自洽'
+    rebased = 0
+    for off, op, sz, _ops in insts2:
+        ks = REBASE_OPS.get(op)
+        if not ks:
+            continue
+        base = off + 1
+        for k in ks:
+            if sz - 1 < k + 4:
+                continue
+            v = struct.unpack_from('<I', out, base + k)[0]
+            if v >= ins_off:
+                struct.pack_into('<I', out, base + k, v + n)
+                rebased += 1
+    new = bytes(out)
+    insts3, ok3 = ws2dis.disassemble(new)
+    assert ok3, 'insert_batch_clear: 重定基后反汇编不自洽'
+    starts = {off for off, _op, _sz, _o in insts3}
+    for off, op, sz, ops3 in insts3:
+        for k in REBASE_OPS.get(op, ()):
+            if sz - 1 < k + 4:
+                continue
+            v = struct.unpack_from('<I', ops3, k)[0]
+            assert not v or v in starts, \
+                'insert_batch_clear: 重定基目标 %#x（op %#x @%#x）不落在指令起点' % (v, op, off)
+    assert new[-8:] == decoded[-8:], 'insert_batch_clear: 尾表被改动'
+    assert sum(1 for _o, op, _s, _p in insts3 if op == 0x14) == orig_n14, \
+        'insert_batch_clear: 0x14 条数变化（.lng 对位会错）'
+    assert verify_batch_clear(new, row, batch_idx, chan, expect_displays=expect_displays), \
+        'insert_batch_clear: 回读校验未命中 r%d b%d %s' % (row, batch_idx, chan)
+    return new, rebased, True
