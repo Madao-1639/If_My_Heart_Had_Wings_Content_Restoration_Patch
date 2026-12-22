@@ -370,6 +370,10 @@ def image_blocks(instrs):
     `display` 块＝显示指令（`33`/`34`，图像通道）＋其后连续的图层伴生
     （`39`/`04 LAYER_ORDER`/`09`/`46`/`3e`/`65`），前置 `64` 一并带上；
     `clear` 块＝`37 <图像通道>`。
+
+    注：本函数仅供 `build_perf_sync_map`/`subimage_check` 枚举立绘显示项；写盘器的
+    `perf_sync` 删/换走下面的两层批次模型 `parse_visual_batches()` + `plan_slot_perf_sync()`，
+    以 `64 ... 65` 视觉转场批次为单位，不再把 `64`/`3E`/`66`/`65` 挂在单条 `33`/`34` 上。
     """
     out, j, n = [], 0, len(instrs)
     while j < n:
@@ -386,17 +390,407 @@ def image_blocks(instrs):
                         'idx': list(range(lo, k))})
             j = k
         elif op == CLEAR and s and _is_img_chan(s[0]):
-            # 只收**精确通道名**的清屏（`37 st01\0`）。族级清屏（`37 st\0` / `37 bg\0`）
-            # **不入块、也不由搬运负责**：它们是「净状态」范畴，由写盘器的状态对齐
-            # （`writer.align_state`）按「该点应有状态」逐通道发**最小修正**；
-            # 让 `replace` 顺带搬原版清屏会把净状态重新塞回搬运里（见 tool/writer.py 的
-            # `_perf_clear_kill` 与 `with_clear` 注释、doc/restoration-route.md §4）。
             out.append({'kind': 'clear', 'chan': s[0], 'name': None,
                         'idx': [j]})
             j += 1
         else:
             j += 1
     return out
+
+
+# ── 两层视觉转场批次模型（`64 ... 65`）────────────────────────────────────────
+# WS2 的视觉变更以 `0x64`（批开始）… `0x65`（执行转场）为完整边界：
+#   · 批次外壳：`0x64`（首）、`0x3E` / `0x66 EFMSK_*`（批尾标记）、`0x65`（尾）属于整个批次，
+#     不属于某一条 `33`/`34`；
+#   · 批内条目：每条 `33`/`34` 携带其紧邻通道伴生（`39`/`04 LAYER_ORDER`/`09`/`46`，以及
+#     不可搬的 `0B`/`04 CG_ACHIEVEMENT`），每条 `37`（含单槽 `st01`/`bg01`/`ev` 与族清除
+#     `st`/`bg`）单独成项；
+#   · 批外指令（`16`/`11`/`12`/`1E`/`1F`/`28`/`29`/`09+45+47+48+57`/`6E`/`6F`/`52`/`01`/`07`）
+#     构成时间线骨架，`perf_sync` 就地配对替换批次，绝不跨越批外指令重排。
+BATCH_COMP_OPS = {0x09, 0x0B, 0x39, 0x46}
+BATCH_TAIL_OPS = {0x3E, 0x66}
+BATCH_VISUAL_OPS = {0x33, 0x34, 0x35, 0x37, 0x65, 0x66}
+
+
+def parse_visual_batches(instrs, context=''):
+    """把某槽前缀区（`[(op, ops), ...]`）严格解析成 `64 ... 65` 视觉批次列表。
+
+    返回 `[{'lo': int, 'hi': int, 'items': [...], 'tail': [int, ...]}]`：
+    - `lo`/`hi` 分别为 `0x64` / `0x65` 的下标；
+    - `items` 为批内按原序排列的通道条目：`{'kind': 'display'|'clear', 'chan': str,
+      'name': str|None, 'idx': [int, ...]}`（`clear` 含单通道与族清除 `st`/`bg`）；
+    - `tail` 为紧邻 `0x65` 前的 `0x3E`/`0x66` 下标列表。
+
+    边界无法证明时（未闭合/嵌套 `64`、孤立 `65`、批外出现视觉指令、批内出现非视觉指令、
+    尾标记后又出现显示/清屏）直接抛 `AssertionError`，携带上下文供人工复核，不默默重排。
+    """
+    ins = [_pair(x) for x in instrs]
+    tag = context or 'prefix'
+    batches, i, n = [], 0, len(ins)
+    while i < n:
+        op, ops = ins[i]
+        if op == 0x64:
+            lo = i
+            j = i + 1
+            items, tail = [], []
+            in_tail = False
+            while j < n and ins[j][0] != 0x65:
+                o2, x2 = ins[j]
+                if o2 in DISPLAY:
+                    assert not in_tail, '%s: 批尾标记后出现显示指令 @%d' % (tag, j)
+                    s = _strs(x2)
+                    assert len(s) >= 2 and _is_img_chan(s[0]), \
+                        '%s: 非图像通道显示指令 @%d: %r' % (tag, j, s)
+                    k = j + 1
+                    while k < n:
+                        o3, x3 = ins[k]
+                        if (o3 in BATCH_COMP_OPS or _is_layer_order(o3, x3)
+                                or _is_unlock_call(o3, x3)):
+                            k += 1
+                        else:
+                            break
+                    items.append({'kind': 'display', 'chan': s[0], 'name': s[1],
+                                  'idx': list(range(j, k))})
+                    j = k
+                elif o2 == CLEAR:
+                    assert not in_tail, '%s: 批尾标记后出现清屏指令 @%d' % (tag, j)
+                    s = _strs(x2)
+                    assert s and (_is_img_chan(s[0]) or s[0] in FAMILY), \
+                        '%s: 非图像通道清屏指令 @%d: %r' % (tag, j, s)
+                    items.append({'kind': 'clear', 'chan': s[0], 'name': None,
+                                  'idx': [j]})
+                    j += 1
+                elif o2 in BATCH_TAIL_OPS:
+                    in_tail = True
+                    tail.append(j)
+                    j += 1
+                else:
+                    raise AssertionError('%s: 64..65 批内出现非视觉指令 %#x @%d' % (tag, o2, j))
+            assert j < n and ins[j][0] == 0x65, '%s: 0x64 @%d 未闭合（缺 0x65）' % (tag, lo)
+            batches.append({'lo': lo, 'hi': j, 'items': items, 'tail': tail})
+            i = j + 1
+        else:
+            assert op not in BATCH_VISUAL_OPS, \
+                '%s: 视觉指令 %#x 落在 64..65 批外 @%d' % (tag, op, i)
+            i += 1
+    return batches
+
+
+def align_visual_batches(s_batches, o_batches, keep_chans=()):
+    """把 Steam 批次 `s_batches[0..m-1]` 与原版批次 `o_batches[0..n-1]` 做保序配对。
+
+    返回严格递增的下标对 `[(si, oi), ...]`：
+    - `m == n` ⇒ 逐个就地 1:1 配对（保持批间等待/音频/动画/分支相对位置不变）；
+    - `m == 0` 或 `n == 0` ⇒ 空配对；
+    - `m != n`（且均非零）⇒ 小规模单调 DP：`ev` 同在为强锚（+100），再按归一化
+      `(kind, chan, norm_name)`（+10）与 `(kind, chan)`（+3）打分；若无正分则回落 `[(0, 0)]`。
+    """
+    m, n = len(s_batches), len(o_batches)
+    if m == n:
+        return [(k, k) for k in range(m)]
+    if m == 0 or n == 0:
+        return []
+    keep_set = set(keep_chans or ())
+
+    def _feat(batch, is_steam):
+        has_ev = False
+        exact, coarse = set(), set()
+        for it in batch['items']:
+            if is_steam and it['kind'] == 'clear' and it['chan'] in keep_set:
+                continue
+            if it['chan'] == 'ev':
+                has_ev = True
+            exact.add((it['kind'], it['chan'], norm_sprite(it['name'])))
+            coarse.add((it['kind'], it['chan']))
+        return has_ev, exact, coarse
+
+    sf = [_feat(b, True) for b in s_batches]
+    of = [_feat(b, False) for b in o_batches]
+
+    def _score(i, j):
+        se, sx, sc = sf[i]
+        oe, ox, oc = of[j]
+        w = 0
+        if se and oe:
+            w += 100
+        w += 10 * len(sx & ox)
+        w += 3 * len(sc & oc)
+        return w
+
+    # dp[i][j] = (total_score, pair_count, pairs) using s[:i], o[:j]
+    dp = [[(0, 0, []) for _ in range(n + 1)] for _ in range(m + 1)]
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            best = dp[i - 1][j]
+            if dp[i][j - 1][:2] > best[:2]:
+                best = dp[i][j - 1]
+            w = _score(i - 1, j - 1)
+            if w > 0:
+                ps, pc, pp = dp[i - 1][j - 1]
+                cand = (ps + w, pc + 1, pp + [(i - 1, j - 1)])
+                if cand[:2] > best[:2]:
+                    best = cand
+            dp[i][j] = best
+    res = dp[m][n][2]
+    return res if res else [(0, 0)]
+
+
+def plan_slot_perf_sync(s_pfx, o_pfx, spec, context=''):
+    """单槽演出同步的唯一权威计划器（写盘器 `tool/writer.py` 与计划器 `build_restore_plan.py` 共用）。
+
+    * `s_pfx`: Steam 槽前缀指令列表（`[(op, ops), ...]`）；
+    * `o_pfx`: 原版对齐行前缀指令列表（`mode=='replace'` 时必传，其余可为 `None`）；
+    * `spec` : `{'mode': 'drop'|'replace'|'keep', 'channels': [...], 'keep': [...], 'orig_row': r}`。
+
+    返回字典：
+      - `kill_idx`   : `set[int]`，须从 `s_pfx` 跳过的下标（不含任何 `is_unmovable`）；
+      - `replace_at` : `{s_lo_idx: [('s'|'o', idx), ...]}`，在 Steam 批次起点 `s_lo_idx`
+                       就地发出的完整替换指令流（每条指令显式标明来源与唯一归属）；
+      - `insert_head`: `[('o', o_idx), ...]`，仅当 Steam 槽无批次而原版有批次时，
+                       挂在本槽首个非空前导 `15` 处发出；
+      - `hit`, `missed`, `kept`, `kept_missed`, `added`, `actions`：逐槽对账报告字段。
+    """
+    if not isinstance(spec, dict):
+        spec = {'mode': 'drop', 'channels': list(spec)}
+    s_ins = [_pair(x) for x in s_pfx]
+    o_ins = [_pair(x) for x in o_pfx] if o_pfx is not None else []
+    mode = spec.get('mode', 'drop')
+    chans = None if mode == 'replace' else set(spec.get('channels') or ())
+    keep_chans = set(spec.get('keep') or (spec.get('channels') or () if mode == 'keep' else ()))
+
+    s_batches = parse_visual_batches(s_ins, (context + ' [steam]').strip())
+    kill_idx = set()
+    replace_at = {}
+    insert_head = []
+    hit, kept_hit = set(), set()
+
+    if mode == 'keep':
+        for sb in s_batches:
+            kept_items, dropped_items = [], []
+            for it in sb['items']:
+                if it['kind'] == 'clear' and it['chan'] in keep_chans:
+                    kept_hit.add(it['chan'])
+                    dropped_items.append(it)
+                else:
+                    kept_items.append(it)
+            if not dropped_items:
+                continue
+            if kept_items:
+                for it in dropped_items:
+                    for idx in it['idx']:
+                        if not is_unmovable(*s_ins[idx]):
+                            kill_idx.add(idx)
+            else:
+                for idx in range(sb['lo'], sb['hi'] + 1):
+                    if not is_unmovable(*s_ins[idx]):
+                        kill_idx.add(idx)
+        return {
+            'kill_idx': kill_idx,
+            'replace_at': replace_at,
+            'insert_head': insert_head,
+            'hit': sorted(kept_hit),
+            'missed': sorted(keep_chans - kept_hit),
+            'kept': sorted(kept_hit),
+            'kept_missed': sorted(keep_chans - kept_hit),
+            'added': 0,
+            'actions': len(keep_chans),
+        }
+
+    if mode == 'drop':
+        for sb in s_batches:
+            kept_items, dropped_items = [], []
+            for it in sb['items']:
+                if it['kind'] == 'display' and it['chan'] in chans:
+                    hit.add(it['chan'])
+                    dropped_items.append(it)
+                elif it['kind'] == 'clear' and it['chan'] in keep_chans:
+                    kept_hit.add(it['chan'])
+                    dropped_items.append(it)
+                else:
+                    kept_items.append(it)
+            if not dropped_items:
+                continue
+            if kept_items:
+                # 批内仍有其它存活条目 ⇒ 保留批外壳 `64` / `3E` / `66` / `65`；
+                # 若被删条目携带解锁位点（`0B`/`04 CG_ACHIEVEMENT`），将其移出至本批 `65` 紧后，
+                # 保证 `64 ... 65` 批内不出现悬空解锁指令，重解析幂等。
+                rescued = [idx for it in dropped_items for idx in it['idx']
+                           if is_unmovable(*s_ins[idx])]
+                if rescued:
+                    seq = [('s', sb['lo'])]
+                    for it in kept_items:
+                        for idx in it['idx']:
+                            seq.append(('s', idx))
+                    for idx in sb['tail']:
+                        seq.append(('s', idx))
+                    seq.append(('s', sb['hi']))
+                    for idx in rescued:
+                        seq.append(('s', idx))
+                    for idx in range(sb['lo'], sb['hi'] + 1):
+                        kill_idx.add(idx)
+                    replace_at[sb['lo']] = seq
+                else:
+                    for it in dropped_items:
+                        for idx in it['idx']:
+                            kill_idx.add(idx)
+            else:
+                # 整批条目清空 ⇒ 连同 `64` / `3E` / `66` / `65` 一起删（保留解锁位点）
+                for idx in range(sb['lo'], sb['hi'] + 1):
+                    if not is_unmovable(*s_ins[idx]):
+                        kill_idx.add(idx)
+        return {
+            'kill_idx': kill_idx,
+            'replace_at': replace_at,
+            'insert_head': insert_head,
+            'hit': sorted(hit),
+            'missed': sorted(chans - hit),
+            'kept': sorted(kept_hit),
+            'kept_missed': sorted(keep_chans - kept_hit),
+            'added': 0,
+            'actions': 1 + len(keep_chans),
+        }
+
+    # mode == 'replace'
+    o_batches = parse_visual_batches(o_ins, (context + ' [orig]').strip())
+    for sb in s_batches:
+        for it in sb['items']:
+            if it['kind'] == 'clear' and it['chan'] in keep_chans:
+                kept_hit.add(it['chan'])
+
+    def _render_orig_batch(ob):
+        o_sb = [it for it in ob['items'] if is_sb_channel(it['chan'])]
+        o_ev = any(it['chan'] == 'ev' for it in ob['items'])
+        if not o_sb and o_ev:
+            return []                          # 原版纯 ev 批：ev 交 CG 线，本机制不搬
+        seq = [('o', ob['lo'])]
+        for it in o_sb:
+            for idx in it['idx']:
+                if not is_unmovable(*o_ins[idx]):
+                    seq.append(('o', idx))
+        for idx in ob['tail']:
+            seq.append(('o', idx))
+        seq.append(('o', ob['hi']))
+        return seq
+
+    def _merge_batch(sb, ob):
+        s_keep, s_drop = [], []
+        for it in sb['items']:
+            if is_sb_channel(it['chan']):
+                s_drop.append(it)
+            elif it['kind'] == 'clear' and it['chan'] in keep_chans:
+                s_drop.append(it)
+            else:
+                s_keep.append(it)
+        s_rescued = [idx for it in s_drop for idx in it['idx']
+                     if is_unmovable(*s_ins[idx])]
+        o_sb = [it for it in ob['items'] if is_sb_channel(it['chan'])]
+        o_ev = any(it['chan'] == 'ev' for it in ob['items'])
+        if s_keep:
+            # Steam 批含存活 `ev`：保留 Steam 的 `64` 与 `ev` 条目，合入原版 `st*/bg*` 条目，
+            # 批尾与 `65` 采用原版配对批次的时序；被删 Steam `sb` 条目上的解锁位点置本批 `65` 紧后。
+            seq = [('s', sb['lo'])]
+            for it in s_keep:
+                for idx in it['idx']:
+                    seq.append(('s', idx))
+            for it in o_sb:
+                for idx in it['idx']:
+                    if not is_unmovable(*o_ins[idx]):
+                        seq.append(('o', idx))
+            for idx in ob['tail']:
+                seq.append(('o', idx))
+            seq.append(('o', ob['hi']))
+            for idx in s_rescued:
+                seq.append(('s', idx))
+            return seq
+        if not o_sb and o_ev:
+            return [('s', idx) for idx in s_rescued]
+        seq = [('o', ob['lo'])]
+        for it in o_sb:
+            for idx in it['idx']:
+                if not is_unmovable(*o_ins[idx]):
+                    seq.append(('o', idx))
+        for idx in ob['tail']:
+            seq.append(('o', idx))
+        seq.append(('o', ob['hi']))
+        for idx in s_rescued:
+            seq.append(('s', idx))
+        return seq
+
+    pairs = align_visual_batches(s_batches, o_batches, keep_chans)
+    if not s_batches:
+        for ob in o_batches:
+            insert_head.extend(_render_orig_batch(ob))
+    else:
+        pair_by_s = {si: oi for si, oi in pairs}
+        last_matched_s = pairs[-1][0] if pairs else -1
+        next_o = 0
+        for si, sb in enumerate(s_batches):
+            for it in sb['items']:
+                if is_sb_channel(it['chan']):
+                    hit.add(it['chan'])
+            if si in pair_by_s:
+                oi = pair_by_s[si]
+                seq = []
+                while next_o < oi:
+                    seq.extend(_render_orig_batch(o_batches[next_o]))
+                    next_o += 1
+                seq.extend(_merge_batch(sb, o_batches[oi]))
+                next_o = oi + 1
+                if si == last_matched_s:
+                    while next_o < len(o_batches):
+                        seq.extend(_render_orig_batch(o_batches[next_o]))
+                        next_o += 1
+                for idx in range(sb['lo'], sb['hi'] + 1):
+                    kill_idx.add(idx)
+                if seq:
+                    replace_at[sb['lo']] = seq
+            else:
+                s_keep, s_drop = [], []
+                for it in sb['items']:
+                    if is_sb_channel(it['chan']):
+                        s_drop.append(it)
+                    elif it['kind'] == 'clear' and it['chan'] in keep_chans:
+                        s_drop.append(it)
+                    else:
+                        s_keep.append(it)
+                if s_keep:
+                    rescued = [idx for it in s_drop for idx in it['idx']
+                               if is_unmovable(*s_ins[idx])]
+                    if rescued:
+                        seq = [('s', sb['lo'])]
+                        for it in s_keep:
+                            for idx in it['idx']:
+                                seq.append(('s', idx))
+                        for idx in sb['tail']:
+                            seq.append(('s', idx))
+                        seq.append(('s', sb['hi']))
+                        for idx in rescued:
+                            seq.append(('s', idx))
+                        for idx in range(sb['lo'], sb['hi'] + 1):
+                            kill_idx.add(idx)
+                        replace_at[sb['lo']] = seq
+                    else:
+                        for it in s_drop:
+                            for idx in it['idx']:
+                                kill_idx.add(idx)
+                else:
+                    for idx in range(sb['lo'], sb['hi'] + 1):
+                        if not is_unmovable(*s_ins[idx]):
+                            kill_idx.add(idx)
+
+    added = (sum(1 for seq in replace_at.values() for side, _ in seq if side == 'o')
+             + sum(1 for side, _ in insert_head if side == 'o'))
+    return {
+        'kill_idx': kill_idx,
+        'replace_at': replace_at,
+        'insert_head': insert_head,
+        'hit': sorted(hit),
+        'missed': [],
+        'kept': sorted(kept_hit),
+        'kept_missed': sorted(keep_chans - kept_hit),
+        'added': added,
+        'actions': 1 + len(keep_chans),
+    }
 
 
 def row_instrs(instrs):

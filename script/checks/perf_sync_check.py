@@ -24,6 +24,7 @@ import collections
 import json
 import os
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -45,11 +46,47 @@ def _members(path):
 
 def _parse_orig(raw, ofmt):
     parsed, _ = ws2conv.parse(ws2.decode(raw), ofmt)
+    conv = ws2conv.norm_flags(ws2conv.convert(parsed))
     out, p = [], 0
-    for op, ops in parsed:
+    for op, ops in conv:
         out.append((p, op, 1 + len(ops), ops))
         p += 1 + len(ops)
     return out
+
+
+def _trans_proj(pfx):
+    """转场与显隐投影：保留 `33/34/35/37` 的 (op, chan) 及 `64/65/66` 的 (op, ops)。"""
+    out = []
+    for op, ops in pfx:
+        if op in (0x33, 0x34, 0x35, 0x37):
+            s = perfsync._strs(ops)
+            out.append((op, s[0] if s else ops.hex()))
+        elif op in (0x64, 0x65, 0x66):
+            out.append((op, ops))
+    return out
+
+
+def _stage_sb_snaps(pfx, entry):
+    """按每次 `0x65` 转场记录 `(遮罩, 类型, 时长, st*/bg* 画面快照)`。"""
+    st = {k: v for k, v in (entry or {}).items() if perfsync.is_sb_channel(k)}
+    snaps, cur_mask = [], None
+    for op, ops in pfx:
+        if op in (0x33, 0x34):
+            s = perfsync._strs(ops)
+            if len(s) >= 2 and perfsync.is_sb_channel(s[0]):
+                st[s[0]] = norm_sprite(s[1])
+        elif op == 0x37:
+            s = perfsync._strs(ops)
+            if s and (perfsync.is_sb_channel(s[0]) or s[0] in perfsync.FAMILY):
+                perfsync.pop_clear(st, s[0])
+        elif op == 0x66:
+            s = perfsync._strs(ops)
+            cur_mask = s[0] if s else ops.hex()
+        elif op == 0x65:
+            t, _b1, f1, _f2, _b2 = struct.unpack_from('<HBffB', ops, 0)
+            snaps.append((cur_mask, t, round(f1, 3), dict(st)))
+            cur_mask = None
+    return snaps
 
 
 def _state_images(state, by_cg=False):
@@ -124,8 +161,46 @@ def main(argv=None):
         if key not in prod_rio:
             hard.append({'script': script, 'issue': 'absent-in-product'})
             continue
-        p_rows = perf_rows(ws2dis.disassemble(ws2.decode(prod_rio[key]))[0])
-        o_rows = perf_rows(_parse_orig(orig_rio[key], ofmt))
+        p_ins = ws2dis.disassemble(ws2.decode(prod_rio[key]))[0]
+        o_ins = _parse_orig(orig_rio[key], ofmt)
+        p_rows = perf_rows(p_ins)
+        o_rows = perf_rows(o_ins)
+        p_pfx_rows = perfsync.row_instrs(p_ins)
+        o_pfx_rows = perfsync.row_instrs(o_ins)
+        # 批结构与转场时序闸：对本宿主所有 `perf_sync` 槽核查：
+        # 1) 产物前缀严格满足 `64 ... 65` 视觉批次文法（无悬空 64/65/66 或批外视觉指令）；
+        # 2) `replace` 槽的转场投影（33/34/35/37 + 64/65/66）与每次 `65` 的 `st*/bg*` 画面快照
+        #    逐阶段与原版对齐行一致。
+        ps_plan = (host.get('plan') or {}).get('perf_sync') or {}
+        if ps_plan:
+            s_to_a = {val: idx for idx, (src, val) in enumerate(host['plan']['slot_sources'])
+                      if src == 'steam'}
+            for s_str, sp in sorted(ps_plan.items(), key=lambda kv: int(kv[0])):
+                s_slot = int(s_str)
+                a_idx = s_to_a.get(s_slot)
+                if a_idx is None or a_idx >= len(p_pfx_rows):
+                    continue
+                stat['perf_slots_checked'] += 1
+                try:
+                    perfsync.parse_visual_batches(
+                        p_pfx_rows[a_idx], '%s a%d s%d' % (script, a_idx, s_slot))
+                except AssertionError as ex:
+                    stat['hard'] += 1
+                    hard.append({'script': script, 'cell': a_idx, 'src': 'steam:%d' % s_slot,
+                                 'issue': 'batch-grammar-fail', 'detail': str(ex)})
+                    continue
+                if sp.get('mode') == 'replace':
+                    orow = int(sp['orig_row'])
+                    if _trans_proj(p_pfx_rows[a_idx]) != _trans_proj(o_pfx_rows[orow]):
+                        stat['hard'] += 1
+                        hard.append({'script': script, 'cell': a_idx, 'src': 'steam:%d' % s_slot,
+                                     'orig_row': orow, 'issue': 'replace-transition-proj-diff'})
+                    p_ent = p_rows[a_idx - 1]['eff'] if a_idx > 0 else {}
+                    o_ent = o_rows[orow - 1]['eff'] if orow > 0 else {}
+                    if _stage_sb_snaps(p_pfx_rows[a_idx], p_ent) != _stage_sb_snaps(o_pfx_rows[orow], o_ent):
+                        stat['hard'] += 1
+                        hard.append({'script': script, 'cell': a_idx, 'src': 'steam:%d' % s_slot,
+                                     'orig_row': orow, 'issue': 'replace-stage-snapshot-diff'})
         # 原版**全脚本**出现过的图名集合：产物在屏的图若在此集合外 ⇒ Steam 新增素材，必属缺陷。
         orig_script_images = set()
         for rw in o_rows:

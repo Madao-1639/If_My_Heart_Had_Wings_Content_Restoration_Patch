@@ -26,7 +26,7 @@ from tool import ws2dis
 ORIG_TABLE_OFF = 0x1212c0          # 原版 exe 内 256 项格式指针表的文件偏移
 
 # ('mid1', n): 操作数倒数第 n 字节前插 1 字节 0x00
-# ('end1', None): 操作数尾插 1 字节 0x00
+# ('end1', b): 操作数尾插 1 字节（b 为 None 时插 b'\x00'）
 # ('end4', None): 操作数尾插 4 字节 0x00（f32 0.0）
 CONV = {
     0x11: ('mid1', 4),
@@ -36,26 +36,43 @@ CONV = {
     0x1c: ('end1', None),
     0x1e: ('end4', None),
     0x28: ('end4', None),
-    0x35: ('end1', None),
+    0x35: ('end1', b'\x01'),
     0x56: ('end4', None),
 }
+
+
+def apply_conv(op, ops):
+    """对单条原版指令应用两版操作数格式差（`CONV` 唯一实现）。"""
+    rule = CONV.get(op)
+    if rule is None:
+        return ops
+    kind, tail = rule
+    if kind == 'mid1':
+        assert len(ops) >= tail
+        return ops[:-tail] + b'\x00' + ops[-tail:]
+    if kind == 'end1':
+        return ops + (tail if tail is not None else b'\x00')
+    return ops + b'\x00\x00\x00\x00'
 
 # op → 携带「解码流内绝对偏移」的 u32 字段在操作数内的偏移列表
 REBASE_OPS = {0x01: (7, 11), 0x02: (0,), 0x06: (0,)}
 
 
-# ── 跨引擎「标志字节」归一（只改取值、不改长度；坐标偏移全不动）────────────
-# 两侧工具链对 `0x46`／`0x47` 这两个同族指令的取值**零交叉**：原版 `0x46 ∈ {0x00,0x80}`、
-# `0x47.B ∈ {0x00,0x80}`；Steam `0x46 ∈ {0x00,0xf0}`、`0x47.B ∈ {0x00,0x10,0xc0}`。
-# 带着原版取值进 Steam 引擎会落在目标引擎自身的词表外：`0x46` 欠绑定子层槽（未重绑的槽保留
-# 上一次显示的子图 ⇒ 立绘残留）、`0x47` 的参数来源位失配（动画照跑、终点不对，不报错不闪退）。
-# 语义与依据见 doc/engine-mechanics.md「动画组的工作机制」与「0x47 Effect1 语义与跨引擎标志换算」。
+# ── 跨引擎「参数来源掩码」归一（只改取值、不改长度；坐标偏移全不动）──────────
+# `0x46`（即时设置图层 4 浮点参数）与 `0x47`（向动画组追加 6 浮点动画段）均带 1 字节
+# 参数来源掩码 `mask`（字面量 vs 浮点变量表 `var[int(f)]`）。两版引擎位解释不等价：
+# 原版 `1.0.2.1` 只测一次 `mask & 0x80`（整组开关，`0x00`/`0x80`）；Steam `1.7.2.3` 按
+# `0x80 >> k` 逐浮点独立判定（`0x46` 4 位 `0x80..0x10`，全读变量=`0xf0`；`0x47` 6 位
+# `0x80..0x04`，本作实测为 `0x00`/`0x10`/`0xc0`）。
+# 原版 `0x80` 直接进 Steam 时，只有 `f0` 读变量表、其余浮点被误作字面量数值直接生效，
+# 动画照跑但位置/缩放/透明度终点错乱且不报错。
+# 语义与反汇编依据见 doc/engine-mechanics.md「动画组的工作机制与跨引擎标志换算」。
 
 def norm_op46_flag(ops):
-    """`0x46` 子层槽绑定标志：原版 `0x80` → Steam `0xf0`（幂等）。
+    """`0x46` 参数来源掩码：原版 `0x80`（整组读变量）→ Steam `0xf0`（f0..f3 逐位读变量，幂等）。
 
-    操作数布局 `<通道>\\0` ＋ u16 ＋ **u8 标志** ＋ 4×f32（`tool/ws2fmt.txt` 的 `0x46`），
-    所以标志在首个 NUL 之后的第 3 个字节。
+    操作数布局 `<通道>\\0` ＋ u16 prop ＋ **u8 mask** ＋ 4×f32（`tool/ws2fmt.txt` 的 `0x46`），
+    所以 mask 在首个 NUL 之后的第 3 个字节。
     """
     i = ops.find(b'\x00')
     if 0 <= i and len(ops) > i + 3 and ops[i + 3] == 0x80:
@@ -64,16 +81,14 @@ def norm_op46_flag(ops):
 
 
 def norm_op47_flag(ops, last_drag_type):
-    """`0x47` Effect1 的参数来源标志：原版 `0x80` → Steam `0x10` / `0xc0`（幂等）。
+    """`0x47` 动画段参数来源掩码：原版 `0x80` → Steam `0x10` / `0xc0`（幂等）。
 
-    布局 `<通道>\\0` ＋ `<特效名>\\0` ＋ u16 sel ＋ u8 A ＋ **u8 B(bit7=参数走变量)** ＋ …，
-    所以 B 在**第二个** NUL 之后第 5 个字节（`ws2fmt.txt` 的 `0x47 = 06 08 | 06 08 | 01 00 | 00 05…`：
-    u16 sel 占 2 字节后是 A，再下一个就是 B）。
+    布局 `<通道>\\0` ＋ `<动画名>\\0` ＋ u16 prop ＋ u8 easing ＋ **u8 mask** ＋ 4×f32 ＋ …，
+    所以 mask 在**第二个** NUL 之后第 5 个字节（`ws2fmt.txt` 的 `0x47 = 06 08 | 06 08 | 01 00 | 00 05…`）。
 
-    `B` 的取值**跟随流内上一条 `0x45` 的 `type`**：type 6（复位/缩放，字面）⇒ `0x10`；
-    其余（0/2…，参数走变量）⇒ `0xc0`。所以本函数必须按脚本整体走一遍（`norm_flags`），
-    不能逐条独立调用。依据：参考实现 `advanced_hd` 工具链的 update 规则，以及两侧同位置
-    1,404 条样本 99.3% 命中。
+    Steam 逐参数判定 6 位（`f0..f3, duration, delay`）：原版 `prop=0`（跟随上一条 `0x45`
+    `type=6`，前 3 项字面 `1.0`、仅 `f3` 读变量）⇒ `0x10`；`prop=1/2`（`f0/f1` 读变量）⇒ `0xc0`。
+    全原版库中 `(prop, drag)` 仅出现 `(0,6)/(1,0)/(2,2)` 三组，按整脚本走 `norm_flags()` 100% 吻合。
     """
     i = ops.find(b'\x00')
     j = ops.find(b'\x00', i + 1) if i >= 0 else -1
@@ -226,16 +241,7 @@ def convert(instrs):
 
     out = []
     for op, ops in instrs:
-        rule = CONV.get(op)
-        if rule is not None:
-            kind, tail = rule
-            if kind == 'mid1':
-                assert len(ops) >= tail
-                ops = ops[:-tail] + b'\x00' + ops[-tail:]
-            elif kind == 'end1':
-                ops = ops + b'\x00'
-            else:
-                ops = ops + b'\x00\x00\x00\x00'
+        ops = apply_conv(op, ops)
         for k in REBASE_OPS.get(op, ()):
             v = struct.unpack_from('<I', ops, k)[0]
             if v == 0:

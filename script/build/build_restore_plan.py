@@ -469,17 +469,20 @@ def build_host_plan(script, blocks, ofmt, gates, ren):
     assert not any(v['missed'] for v in perf_report.values()), \
         '%s: 演出同步通道未命中：%s' % (script, {k: v['missed'] for k, v in perf_report.items()
                                              if v['missed']})
+    sinstrs_plan, _sok = ws2dis.disassemble(steam_dec)
+    assert _sok, '%s: steam 反汇编不自洽' % script
+    s_rows_plan = perfsync.row_instrs(sinstrs_plan)
     exp_add = 0
     for _slot, _spec in perf_sync.items():
         if _spec.get('mode') != 'replace':
             continue
-        _r = _spec['orig_row']
+        _r = int(_spec['orig_row'])
         _i0 = o14[_r - 1] + 1 if _r > 0 else 0
         _i1 = o14[_r]
-        for _b in perfsync.image_blocks([(op, ops) for op, ops in oinstrs[_i0:_i1]]):
-            if _b['chan'] == 'ev':
-                continue                          # `ev` 不搬（与 writer 同口径）
-            exp_add += len([i for i in _b['idx'] if oinstrs[_i0 + i][0] != 0x0B])
+        _act = perfsync.plan_slot_perf_sync(
+            s_rows_plan[int(_slot)], oinstrs[_i0:_i1], _spec,
+            context='%s s%s o%d' % (script, _slot, _r))
+        exp_add += _act['added']
     got_add = sum(v['added'] for v in perf_report.values())
     assert got_add == exp_add, \
         '%s: 演出同步补块数 %d != 期望 %d' % (script, got_add, exp_add)

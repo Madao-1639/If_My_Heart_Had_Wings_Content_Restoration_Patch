@@ -28,7 +28,7 @@ A-1 整脚本不走本模块（整脚本走 `tool.ws2conv.convert_script`，槽�
 import struct
 
 from tool import ws2, ws2dis, perfsync, cgunlock
-from tool.ws2conv import CONV, REBASE_OPS, parse as conv_parse, norm_flags
+from tool.ws2conv import CONV, REBASE_OPS, apply_conv, parse as conv_parse, norm_flags
 
 BLOCK_STOP = {0x01, 0x02, 0x06, 0x07, 0xFF}   # 原版块在其前截断（其后属宿主结尾）
 
@@ -162,73 +162,68 @@ def _chan_of(ops):
         return None
 
 
-def perf_sync_apply(instrs, s14off, oinstrs, o14, perf_sync):
-    """演出同步 → (kill_offsets, add_blocks, report)。
+def perf_sync_apply(instrs, s14off, oinstrs, o14, perf_sync, script=''):
+    """演出同步（两层 `64 ... 65` 批次模型）→ (kill_offsets, replace_at, insert_head, report)。
 
-    `perf_sync = {steam 槽位: spec}`，`spec` 两种：
+    所有判定与批配对逻辑统一归口 `tool/perfsync.py::plan_slot_perf_sync()`：
+    * `drop`：批内仍有存活条目时保留 `64`/`3E`/`66`/`65` 外壳，整批清空时连外壳一起删；
+    * `replace`：将 Steam 批与原版批保序配对后**就地**替换（保留批外等待/音频/动画/分支、
+      保留 Steam `ev` 与解锁位点 `0B`/`04 CG_ACHIEVEMENT`、原版 `st*/bg*` 含族清除与 `66`/`65`
+      完整随批落位）；仅当 Steam 槽无批次而原版有批次时，才经 `insert_head` 在本槽前导 `15 ""`
+      之后发出。
 
-    * `{'mode': 'drop', 'channels': [通道]}`：删该槽演出前缀区内这些通道的显示块；
-    * `{'mode': 'replace', 'orig_row': r}`：**把该槽自带的图像演出整段换成原版行 r 的**
-      ——删该槽前缀区内**所有图像通道**的显示块与清屏指令，再把原版行 r 的
-      图像演出块（按原顺序、经格式差转换、**照抄原版资源名**）在**前缀区开头**补回。
-      资源名照抄 ⇒ 依赖 `resources.copy` 把原版素材补入产物归档（**补入原版素材、不重写本版名**）。
-
-    `add_blocks = {槽位: [(op, ops), ...]}`（原版格式，调用方经 `_conv` 转换后发出）。
-    `report` 逐槽记 `{'killed','hit','missed','added'}`。
+    - `kill_offsets`: `set[int]`，Steam 解码流中须跳过的指令偏移；
+    - `replace_at`  : `{steam_batch_lo_off: [('s'|'o', global_idx), ...]}`；
+    - `insert_head` : `{slot: [('o', orig_global_idx), ...]}`；
+    - `report`      : `{slot: {'killed','hit','missed','added','kept','kept_missed','actions'}}`。
     """
     if not perf_sync:
-        return set(), {}, {}
+        return set(), {}, {}, {}
     idx = {ins[0]: j for j, ins in enumerate(instrs)}
-    kill, add_blocks, report = set(), {}, {}
-    for slot, spec in sorted(perf_sync.items()):
+    kill, replace_at, insert_head, report = set(), {}, {}, {}
+    for slot, spec in sorted(perf_sync.items(), key=lambda kv: int(kv[0])):
         slot = int(slot)
         if not isinstance(spec, dict):                 # 兼容旧形 {slot: [通道]}
             spec = {'mode': 'drop', 'channels': list(spec)}
         zone = _perf_zone(instrs, idx, s14off, slot)
         mode = spec.get('mode', 'drop')
         chans = None if mode == 'replace' else set(spec.get('channels') or ())
-        keep_chans = set(spec.get('keep') or ())          # 与 mode 正交：只删这些通道的**清屏**
+        keep_chans = set(spec.get('keep') or (spec.get('channels') or () if mode == 'keep' else ()))
         if zone is None:
             report[slot] = {'killed': 0, 'hit': [], 'missed': sorted(chans or ()), 'added': 0,
-                            'actions': (1 if mode != 'replace' else 1) + len(keep_chans)}
+                            'kept': [], 'kept_missed': sorted(keep_chans),
+                            'actions': (len(keep_chans) if mode == 'keep' else 1 + len(keep_chans))}
             continue
-        k3, hit3 = _perf_clear_kill(instrs, zone[1], zone[0], keep_chans) if keep_chans else (set(), set())
-        kill |= k3
-        if mode == 'keep':
-            report[slot] = {'killed': len(k3), 'hit': sorted(hit3),
-                            'missed': sorted(keep_chans - hit3), 'added': 0,
-                            'actions': len(keep_chans)}
-            continue
-            kill |= k2
-            report[slot] = {'killed': len(k2), 'hit': sorted(hit2),
-                            'missed': sorted(chans - hit2), 'added': 0}
-            continue
-        # 补块：原版行 r 的 `st*/bg*` 图像块（**含 CG 名图**——原版自己就在用这种配对，
-        # 删掉的层必须由原版行自己的块补回；只排除 `ev`）
-        blocks, added = [], []
+        z_lo, z_hi = zone
+        s_pfx = [(instrs[j][1], instrs[j][3]) for j in range(z_lo, z_hi)]
+        o_i0, o_pfx = 0, None
         if mode == 'replace':
-            r = spec['orig_row']
-            i0 = o14[r - 1] + 1 if r > 0 else 0
-            i1 = o14[r]
-            blocks = perfsync.image_blocks([(op, ops) for op, ops in oinstrs[i0:i1]])
-            for b in blocks:
-                if not perfsync.is_sb_channel(b['chan']):
-                    continue                    # `ev` 不搬：交 cg_seq_check
-                for i in b['idx']:
-                    op, ops = oinstrs[i0 + i]
-                    if perfsync.is_unmovable(op, ops):
-                        continue               # 解锁位点不重复搬（原版段自己的已随块搬）
-                    added.append((op, ops))
-        k, hit = _perf_block_kill(instrs, zone[1], zone[0], chans,
-                                  with_clear=(mode == 'replace'))
-        kill |= k
-        if added:
-            add_blocks[slot] = added
-        report[slot] = {'killed': len(k), 'hit': sorted(hit),
-                        'missed': sorted((chans or set()) - hit), 'added': len(added),
-                            'kept': sorted(hit3), 'kept_missed': sorted(keep_chans - hit3),
-                            'actions': 1 + len(keep_chans)}
-    return kill, add_blocks, report
+            r = int(spec['orig_row'])
+            o_i0 = o14[r - 1] + 1 if r > 0 else 0
+            o_i1 = o14[r]
+            o_pfx = oinstrs[o_i0:o_i1]
+        ctx = '%s s%d' % (script or '?', slot) + ((' o%d' % int(spec['orig_row'])) if mode == 'replace' else '')
+        act = perfsync.plan_slot_perf_sync(s_pfx, o_pfx, spec, context=ctx)
+        for k_i in act['kill_idx']:
+            kill.add(instrs[z_lo + k_i][0])
+        for lo_i, seq in act['replace_at'].items():
+            off_lo = instrs[z_lo + lo_i][0]
+            replace_at[off_lo] = [
+                ('s', z_lo + j_i) if side == 's' else ('o', o_i0 + j_i)
+                for side, j_i in seq
+            ]
+        if act['insert_head']:
+            insert_head[slot] = [('o', o_i0 + j_i) for _side, j_i in act['insert_head']]
+        report[slot] = {
+            'killed': len(act['kill_idx']),
+            'hit': act['hit'],
+            'missed': act['missed'],
+            'added': act['added'],
+            'kept': act['kept'],
+            'kept_missed': act['kept_missed'],
+            'actions': act['actions'],
+        }
+    return kill, replace_at, insert_head, report
 
 
 
@@ -367,18 +362,7 @@ def drop_units(instrs, drop_slots, hoisted=None):
 
 
 def _conv(op, ops, names=None):
-    rule = CONV.get(op)
-    if rule is None:
-        ops2 = ops
-    else:
-        kind, tail = rule
-        if kind == 'mid1':
-            assert len(ops) >= tail
-            ops2 = ops[:-tail] + b'\x00' + ops[-tail:]
-        elif kind == 'end1':
-            ops2 = ops + b'\x00'
-        else:
-            ops2 = ops + b'\x00\x00\x00\x00'
+    ops2 = apply_conv(op, ops)
     if names:
         ops2 = apply_names(ops2, names)
     return ops2
@@ -435,11 +419,10 @@ def rebuild_host(steam_dec, orig_dec, plan, orig_fmts):
     o14 = [j for j, (op, ops) in enumerate(oinstrs) if op == 0x14]   # 行 r ↔ o14[r]
 
     s14off = [off for off, op, size, ops in sinstrs if op == 0x14]
-    # 演出同步（见 doc/restoration-route.md §7 V-10）：与删格同形——删该槽前缀区内
-    # 的**显示块**（`drop` 模式删指定通道、`replace` 模式删全部图像通道再补原版行的），
-    # 不碰状态写入与流程控制。`replace` 的补块在**前缀区开头**发出（排在语音/名字框之前，
-    # 与 doc/file-formats.md「格内指令的归属次序」一致），资源名照抄原版（依赖 copy 补素材）。
-    perf_kill, perf_add, perf_report = perf_sync_apply(sinstrs, s14off, oinstrs, o14, perf_sync)
+    # 演出同步（见 doc/restoration-route.md §7 V-10）：按 `64 ... 65` 视觉转场批次就地删/换，
+    # 不跨越批外等待/音频/动画/分支重排，保留 Steam `ev` 与解锁位点 `0B`/`04 CG_ACHIEVEMENT`。
+    perf_kill, perf_replace, perf_insert, perf_report = perf_sync_apply(
+        sinstrs, s14off, oinstrs, o14, perf_sync, script=plan.get('script', ''))
     perf_missed = {k: v['missed'] for k, v in perf_report.items() if v['missed']}
     perf_kept_missed = {k: v.get('kept_missed') for k, v in perf_report.items() if v.get('kept_missed')}
     assert not perf_kept_missed, \
@@ -661,48 +644,59 @@ def rebuild_host(steam_dec, orig_dec, plan, orig_fmts):
             if nxt is not None and nxt[1] != 0x15:
                 out.extend(_mk15(cur_pfx))
 
-    def emit_perf_add(slot):
-        """演出同步 `replace` 的补块：原版行 r 的图像演出，按原顺序发出。
+    def _emit_perf_seq(seq):
+        """发出一条演出同步替换/插入序列（每项显式带来源 `'s'`/`'o'`）。"""
+        for src_side, j_idx in seq:
+            if src_side == 's':
+                s_off, s_op, s_sz, s_ops = sinstrs[j_idx]
+                out.extend(steam_dec[s_off:s_off + s_sz])
+                _track(s_op, s_ops)
+            else:
+                o_op, o_ops = oinstrs[j_idx]
+                ops2 = _conv(o_op, o_ops, names)
+                out.extend(bytes([o_op]) + ops2)
+                _track(o_op, ops2)
 
-        排在**该槽前缀区开头**（即上一条 `14`／其锚定插入块之后），因此先于该槽自带的
-        语音（`2e`+`28`）与名字框（`15`）执行——与 doc/file-formats.md「格内指令的归属
-        次序」（演出 → 语音 → 名字框 → `14`）一致。资源名照抄原版脚本里的名字。
-        """
-        _adds = perf_add.get(slot, ())
-        if _adds:
-            _adds = [(k, op, ops) for k, (op, ops) in enumerate(_adds)]
-            for _j, op, ops in _apply_unlock(_adds):
-                out.extend(bytes([op]) + _conv(op, ops, names))
-                _track(op, ops)
-        # 净状态不由搬运负责（见 `_perf_clear_kill`／`with_clear` 注释）：`replace` 处也要
-        # 按「该点应有状态」把多出来的通道**最小地清掉**。计划里的槽位键是**字符串**，
-        # 两种键型都试。目标行＝该槽对齐到的原版行 r（`row_setters` 的状态就是该行在屏状态，
-        # 族级清屏已展开）。测例：AGE_005 p22 ↔ o22（原版 o22 有族级 `37 st`，Steam 槽只有
-        # `37 st01` ⇒ `st02=A小鳥_01M` 残留 5 格）。
-        _spec = None
+    def _replace_orig_row(slot):
+        if not isinstance(perf_sync, dict):
+            return None
         for _k in (slot, str(slot)):
-            if isinstance(perf_sync, dict) and _k in perf_sync:
+            if _k in perf_sync:
                 _spec = perf_sync[_k]
+                if isinstance(_spec, dict) and _spec.get('mode') == 'replace' and _spec.get('orig_row') is not None:
+                    return int(_spec['orig_row'])
                 break
-        if _spec and _spec.get('mode') == 'replace' and _spec.get('orig_row') is not None:
-            align_state(int(_spec['orig_row']))
+        return None
 
     # 脚本头插入
     for r0, r1 in by_anchor.get(-1, []):
         emit_block(r0, r1, -1)
-    emit_perf_add(0)
 
+    lead15_seen = False
     pos = 0
     for off, op, size, ops in sinstrs:
         pos = off + size
+        if off in perf_replace:
+            # 就地替换 Steam 视觉转场批：先冲出前导 `15 ""`，再按配对方案发出新批；
+            # 批内其余原指令由 `kill` 跳过。
+            flush15()
+            remap_s[off] = len(out)
+            _emit_perf_seq(perf_replace[off])
+            continue
         if off in kill:
             if op == 0x14:
                 si += 1
-                # 被删槽不发出正文，但**演出同步的补块仍要挂到下一个槽**（否则「前一个槽
-                # 被删」的槽永远补不上——补块锚在「上一条 `14` 之后」）。
                 flush15()
-                emit_perf_add(si)
+                lead15_seen = False
             continue
+        if perf_insert.get(si):
+            # Steam 槽无视觉批而原版有：跳过紧跟上一条 `14` 后的首个清框 `15 ""`，
+            # 在其后第一条存活指令（语音 / 名字框 / 动画 / `14`）之前发出原版批次。
+            if op == 0x15 and _pfx(ops) == b'' and not lead15_seen:
+                lead15_seen = True
+            else:
+                flush15()
+                _emit_perf_seq(perf_insert.pop(si))
         if op == 0x15:
             if buf15 is not None:
                 remap_s[buf15_off] = len(out)
@@ -711,6 +705,12 @@ def rebuild_host(steam_dec, orig_dec, plan, orig_fmts):
             buf15_off = off
             cur_pfx = _pfx(ops)
             continue
+        if op == 0x14:
+            # `replace` 槽兜底状态对齐：在整段前缀指令全部追踪完毕后再核对终态，
+            # 避免抢跑在 Steam 自有清屏之前误发多余 `37`。
+            _r_al = _replace_orig_row(si)
+            if _r_al is not None:
+                align_state(_r_al)
         flush15()
         # 被提前的解锁位点：挂在该存活槽**前缀区开头**（即上一条 `14`／其插入块之后），
         # 与本槽自带的语音/名字框之前的次序一致（演出 → 解锁 → 语音 → 名字框 → `14`）。
@@ -752,9 +752,9 @@ def rebuild_host(steam_dec, orig_dec, plan, orig_fmts):
         _track(op, ops)
         if op == 0x14:
             si += 1
+            lead15_seen = False
             for r0, r1 in by_anchor.get(si - 1, []):
                 emit_block(r0, r1, off)
-            emit_perf_add(si)
     flush15()
     out.extend(steam_dec[pos:])                       # 0xff 后的 8 字节尾
 
@@ -795,7 +795,7 @@ def rebuild_host(steam_dec, orig_dec, plan, orig_fmts):
         'fix_bad': fix_bad,
         'fix_bad_detail': bad_detail,
         'perf_kill': {k: v for k, v in sorted(perf_report.items())},
-        'perf_add': {k: len(v) for k, v in sorted(perf_add.items())},
+        'perf_add': {k: v['added'] for k, v in sorted(perf_report.items()) if v['added']},
         'state_fix': n_state_fix,
         'state_fix_log': state_fix_log,
         'state_fix_pending': pending_fix,
