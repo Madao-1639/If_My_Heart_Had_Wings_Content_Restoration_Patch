@@ -9,8 +9,7 @@
 - `jp/{SCRIPT}.json`：来自原版 `Rio.arc` 的逐条目日文。
 - `jp/RIO/{SCRIPT}.json`：来自裸 `RIO/` 目录的逐条目日文（含主线脚本、后日谈 `SL_*` 与 `start.json`；`start` 无对白条目）。
 - `zh/{SCRIPT}.json` 与 `zh/RIO/{SCRIPT}.json`：与 `jp/` 同一套脚本名、同一布局的中文条目底稿。
-- `pairing.jsonl`：原版文本行与民汉译文的位置对齐表，一行一条。
-- `review_fixes.jsonl`：语境层改动表，一行一槽。
+- `pairing.jsonl`：原版文本行与民汉译文的位置对齐表，一行一条（取证底稿）。
 
 ### jp/、zh/ 的条目底稿
 
@@ -26,7 +25,7 @@
 
 `zh/` 只为对白行建条目，因此它的逐脚本 `total` 比 `fan_cn/` 少掉的正是该脚本的 ctrl/menu/flag 行；条目数以 `doc/script-text-extraction.md` §3.5 的 count_parity 口径为准。
 
-**生产者**：按条目导出的底稿，入库作对照存证。**消费方**：`tool/v5lib.py`（原版行文本，用于逐块判读与引证核验）、`script/corpus/build_fan_translations.py`（读 `zh/` 的 `total` 作条目数诊断对照）。
+**生产者**：按条目导出的底稿，入库作对照存证。**消费方**：仅作原文/旧译对照存证。
 
 ### pairing.jsonl
 
@@ -44,29 +43,14 @@
 | `src` | str | 配对来源：`positional`（位置对齐）/ `crc-tail`（按 CRC32 在尾部残量里认领）/ `ctrl`（清屏行）/ `need-translate`（无译文） |
 | `crc` | int | 引擎口径的查表键（`crc32_signed`，有符号） |
 
-**生产者**：`script/corpus/align_corpus.py`。**消费方**：`script/corpus/build_fan_translations.py`（出包）与只读复检脚本。
-
-### review_fixes.jsonl
-
-**表结构**（一行 = 一个被语境层改写的槽位）
-
-| 字段 | 类型 | 含义 / 取值 |
-|---|---|---|
-| `script` | str | 脚本名 |
-| `idx` | int | 槽位号 |
-| `kind` | str | 行类，与 `pairing.jsonl` 同行类口径 |
-| `from` | list[str] | 来源层名。只记**最终生效层**：同一槽位被后层改写时不保留前层名，所以各批改动的落地计数会大于该层在表内的现存槽数 |
-| `cn` | str | 终值文本 |
-
-**生产者**：`script/corpus/merge_fixes.py`（全表按规则重建；新增改动按槽位增量并入）。**消费方**：`script/corpus/build_fan_translations.py`（语境层套用与出包门禁）、只读复检脚本。层名清单与合成规则见 [script-text-extraction.md](../doc/script-text-extraction.md) §3.2。
+**生产者**：`script/corpus/align_corpus.py`。**消费方**：只读取证脚本（如 `script/checks/zh_dump_script.py` 取日文原文）；终态译文以 `resource/fan_cn/` 为准。
 
 ## resource/fan_cn/ —— 中文文本产物
 
 **文件结构**
 
-- `{SCRIPT}.json`：逐脚本一份，覆盖主线脚本与后日谈 `SL_*`。
+- `{SCRIPT}.json`：逐脚本一份，覆盖主线脚本与后日谈 `SL_*`；直接入库维护。
 - `NameTable.json`：说话人名译名表。
-- `manifest.json`：产物清单与统计项。
 
 引擎装载形态（`.lng`、`NameTable.txt`）不在此留档，构建时从这些 JSON 现做并封进归档。
 
@@ -77,23 +61,6 @@
 ### NameTable.json
 
 **表结构**：`{"%LC<日文名>": "中文显示名"}`。日文名会直接上屏，因此该表同样进出包门禁。
-
-### manifest.json
-
-**表结构**
-
-| 字段 | 类型 | 含义 |
-|---|---|---|
-| `generator` | str | 产出脚本 |
-| `pairing` / `pairing_doctrine` | str | 对齐表路径 / 按位置而非按键消费的口径声明 |
-| `text_layer` | dict | 机械层与语境层的规则归属 |
-| `key` | str | `.lng` 的 XOR 密钥（`"0x88"`） |
-| `conventions` | dict | 各行的建槽约定（对白、菜单、FLAG_CHECK、清屏行） |
-| `totals` | dict | 全库计数项（槽位数、各行为数、译名数、改动表已应用槽数等） |
-| `scripts` | dict | 逐脚本计数项 `{size, n_dlg, n_menu, n_flag, n_ctrl, n_name_row, n_unique_name, terminator_aligned, bracket_balanced, soft_break_diff, src}` |
-| `acceptance` | dict | 验收项：与旧提取的条目数对照、门禁清单 |
-
-**生产者**：`script/corpus/build_fan_translations.py`（脚本 JSON、`NameTable.json` 与 `manifest.json`）；`script/build/build_nametable.py` 读取 `NameTable.json` 并在合并时套 `NAME_FIX` 覆盖（含官方英文键）。**消费方**：`tool/fancn.py`（装载与复检的统一读取口）、只读复检、`script/build/build_restore_plan.py`（插入行取中文文本）、`script/build/build_l4.py`（`SL_*` 的装载形态与译名合并）。
 
 ## resource/zh_align/ —— 羽翼文本变体的槽位裁定表
 
@@ -108,7 +75,7 @@
 | `slot_overrides.json` | `{脚本: {Steam 槽位: 原版行 或 null}}` | 最高优先级的边界覆盖：承载图锚点与 `restore_plan` 插入点冲突时，紧挨插入点的槽位不能再取那一行 |
 | `polish.json` | `{脚本: {产物 final: 新文本}}` | 「无原版对应行」槽位的润色（修硬伤 + 译名对齐羽翼）；**累积表**，人工可续写 |
 | `split_pairs.json` | `{脚本: {产物 final: 新文本}}` | 拆格切分：一句被 Steam 拆两格时把羽翼原文切开。切分后必有一格引号不配对，进不了 `fan_cn`，故留此层 |
-| `annotations.json` | `{脚本: {产物 final: 带注音文本}}` | 注音挂载点（`{基词:读音}`）。`textfix.normalize()` 会剥注音，故留此层；只许加标记不许改字 |
+| `annotations.json` | `{脚本: {产物 final: 带注音文本}}` | 注音挂载点（`{基词:读音}`）。`fan_cn` 正文只存基词，故留此层；只许加标记不许改字 |
 | `annotations_inventory.json` | `[{script, final, was, now, base, text}]` | **审计记录**（构建不读）：逐行记「基线注音几个片段、现挂几个」，含声明不挂的行 |
 
 **闸**：`script/checks/zh_gate.py` 的 V-1~V-15（逐槽重算、重复消费、拆格/注音形态、残留译名）。V-12 要求拆格层条目**全部命中**，V-15 要求注音层剥标记后与本层逐字相同。
@@ -328,7 +295,7 @@
 | `name` / `orig_name` | str | Steam 侧 / 原版侧成员名（覆盖后**名与表位置不变**，只换内容） |
 | `archive` | str | 归属归档（`VOICE.arc`） |
 | `class` | str | 类别 ∈ `noise`（解码 PCM 实质相同 ⇒ 仅容器差）/ `recode`（同一录音被重编码／剪辑：最佳对齐后相关 ≥0.5、时长常变）/ `rerecord`（换录音：相关 <0.5） |
-| `action` | str | 处置 ∈ `overwrite`（整名覆盖回原版字节）/ `keep`（`noise`，不动）。**没有改名类动作** |
+| `action` | str | 处置 ∈ `overwrite`（整名覆盖回原版字节）/ `keep`（`noise` 或已裁定例外，不动；例外见 `override`）。**没有改名类动作** |
 | `steam_bytes` / `orig_bytes` / `steam_dur` / `orig_dur` / `d_dur` | int / number | 两侧体积与时长（秒）及其差 |
 | `steam_vendor` / `orig_vendor` | str | OGG comment header 的 vendor 串 |
 | `env_corr` / `pcm_corr` / `lag_ms` | number | 5 ms 包络粗对齐相关、1 采样精修后的原始 PCM 相关、最优滞后（ms） |
@@ -336,7 +303,7 @@
 
 顶层 `meta`：`spec`、`producer`、`consumer`、`method`（判据全文）、`class_values`、`actions`、`gate`、`archives`；顶层 `summary` 记 `byte_diff` / `noise` / `recode` / `rerecord` / `overwrite` / `keep` 计数。
 
-**判据**：见 [resource-naming.md](../doc/resource-naming.md) §3（同名∧字节不同 ⇒ 解码 PCM 相关与时长差定 `noise`／`recode`／`rerecord`；`noise` ⇒ `keep`，其余 ⇒ `overwrite`）。本表 `meta.method` 存该判据的机器可比对参数。
+**判据**：见 [resource-naming.md](../doc/resource-naming.md) §3（同名∧字节不同 ⇒ 解码 PCM 相关与时长差定 `noise`／`recode`／`rerecord`；`noise` ⇒ `keep`，其余 ⇒ `overwrite`，已人工核对的例外覆写为 `keep`）。本表 `meta.method` 存该判据的机器可比对参数；当前例外为 `KOT_0387.ogg`（原版音源与台词错配，Steam 为正确录音，保留 Steam）。
 
 **生产者**：`script/build/build_voice_conflict_map.py`（`--orig-dir` 或环境变量 `IFMH_ORIG_DIR`；`--ffmpeg` 可显式给路径，缺省自动探测 `FFMPEG` 环境变量 / `PATH` / `D:\ffmpeg\bin\ffmpeg.exe`，全无则退化容器级判据）。**消费方**：`script/build/build_restore_plan.py`（`action=overwrite` 子集**逐名**进资源分派的 `overwrite`，**不以「被还原内容引用」为门槛**，并以「语音覆盖名单数 ＝ 判定表 overwrite 数」为闸）、`script/build/build_patch.py`（整名替换同名成员，名单数须等于替换数）。判据与连带规则见 [resource-naming.md](../doc/resource-naming.md) §3。
 

@@ -37,6 +37,12 @@ ALIGN_WIN = 8000  # 相关窗上限（1 s）
 NOISE_CORR = 0.98
 RECODE_CORR = 0.50
 
+# 已人工核对：原版音源与台词错配、Steam 音频才是匹配录音 ⇒ 保留 Steam（action=keep），
+# 不纳入回原版覆盖。键为小写成员名。
+KEEP_NAMES = {
+    'kot_0387.ogg': '原版音源与台词错配，Steam 为正确录音',
+}
+
 
 def find_ffmpeg(explicit=''):
     for c in (explicit, os.environ.get('FFMPEG', ''), shutil.which('ffmpeg') or '',
@@ -230,6 +236,10 @@ def main():
         sn, sb = S[k]
         on, ob = O[k]
         cls, act, ev, rev = classify(ffmpeg, sb, ob, ogg_info(sb), ogg_info(ob))
+        note = KEEP_NAMES.get(k.lower())
+        if note:
+            act = 'keep'
+            ev['override'] = note
         rows.append({'name': sn, 'orig_name': on, 'archive': 'VOICE.arc',
                      'class': cls, 'action': act, **ev, 'review': rev})
         print('  [%2d/%d] %-16s %-9s -> %s' % (i, len(diff), sn, cls, act))
@@ -249,7 +259,7 @@ def main():
                       '<0.5 => rerecord（换录音）',
             'class_values': ['noise', 'recode', 'rerecord'],
             'actions': {'overwrite': '整名覆盖回原版字节（名字与表位置不变）',
-                        'keep': '噪声，不动'},
+                        'keep': '噪声或已裁定例外，不动'},
             'gate': '写盘器只替换名单内成员；名单数必须等于替换数（script/build/build_patch.py 断言）',
             'archives': ['VOICE.arc'],
         },

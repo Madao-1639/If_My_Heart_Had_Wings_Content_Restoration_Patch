@@ -11,7 +11,7 @@
   ],
   "actions": {
    "overwrite": "整名覆盖回原版字节（名字与表位置不变）",
-   "keep": "噪声，不动"
+   "keep": "噪声或已裁定例外，不动"
   },
   "gate": "写盘器只替换名单内成员；名单数必须等于替换数（script/build/build_patch.py 断言）",
   "archives": [
@@ -23,8 +23,8 @@
   "noise": 22,
   "recode": 38,
   "rerecord": 9,
-  "overwrite": 47,
-  "keep": 22
+  "overwrite": 46,
+  "keep": 23
  },
  "members": [
   {
@@ -1286,7 +1286,7 @@
    "orig_name": "KOT_0387.ogg",
    "archive": "VOICE.arc",
    "class": "rerecord",
-   "action": "overwrite",
+   "action": "keep",
    "steam_bytes": 29598,
    "orig_bytes": 13159,
    "steam_dur": 2.884,
@@ -1298,6 +1298,7 @@
    "env_corr": 0.996,
    "pcm_corr": 0.0,
    "lag_ms": -625.0,
+   "override": "原版音源与台词错配，Steam 为正确录音",
    "review": "machine"
   },
   {

@@ -1,8 +1,7 @@
-"""逐脚本中文产物的读取口径（`resource/fan_cn/{SCRIPT}.json`，idx → 中文文本）。
+"""逐脚本中文语料的读取口径（`resource/fan_cn/{SCRIPT}.json`，idx → 中文文本）。
 
-主产物不是 `.lng`：原版脚本不消费 lng，Steam 版也要先按官方改动改造才能装载，
-所以持久存储用扁平 JSON（只写有行的槽位，缺失 key = 该槽无行）。`.lng` 由
-`script/corpus/build_fan_translations.py --emit-lng` 按需派生。
+正式语料直接以 `resource/fan_cn/` 的逐脚本 JSON 入库维护；`.lng` 在构建时从这些
+JSON 现做（`tool/lng.encode_lng`），不在仓库留档。
 
 `load_texts` 刻意与 `tool.lng.parse_lng` 同形（按 idx 展开的列表，空洞为空串），
 复检脚本换读取源不必改判定逻辑。
@@ -12,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DIR = ROOT / 'resource' / 'fan_cn'
-NOT_SCRIPT_FILES = {'manifest', 'NameTable'}
+NOT_SCRIPT_FILES = {'NameTable'}
 
 
 def script_names(root=DEFAULT_DIR):

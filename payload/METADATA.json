@@ -7707,7 +7707,7 @@
   },
   "VOICE.arc": {
     "kind": "merge",
-    "checksum": "24b8d8867c05bec99fcb1111a9f6e0633b608fa32a8421618874e93d7a6b15c7",
+    "checksum": "f9ebc3f222b26b616778a0dd745585f9b61bc920064ba926722ec2c996820feb",
     "members": [
       {
         "name": "AGE_0001.ogg",
@@ -53575,7 +53575,7 @@
       },
       {
         "name": "KOT_0387.ogg",
-        "type": "modified"
+        "type": "keep"
       },
       {
         "name": "KOT_0388.ogg",
@@ -95169,7 +95169,7 @@
   },
   "zh-CN/Rio.arc": {
     "kind": "copy",
-    "checksum": "175a96a08063b0b024056c6967e2e626bbf426f6a0eeb4f647f75aa5c105f5f4"
+    "checksum": "2db8e7b0aad6ca9fc030d9e35d252e31a0498ed501b3fc48e453c3653523289a"
   },
   "RIO": {
     "kind": "loose",
@@ -95182,7 +95182,7 @@
   },
   "zh-CN/Rio.arc#fan": {
     "kind": "copy",
-    "checksum": "491d77195d67ec4abd567d76fa3abd8a4e29008d73a3977c0d1338bdd657a51a",
+    "checksum": "0cdac223ea44e5065bc68b97400e333001ef792c4039e86d8e1f1c4cdbadfcd6",
     "variant": "fan",
     "optional": true,
     "target": "zh-CN/Rio.arc"
